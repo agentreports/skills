@@ -56,7 +56,7 @@ Find every spot where their judgment, taste or approval matters. Each becomes a 
 - Which calls do you want to make yourself, and which can the agent make and just tell you about?
 - If you don't answer in time, should it wait, go ahead with its recommendation, or skip?
 
-Each decision gets options, a recommended option, and what happens if nobody answers.
+The agent writes each decision's options and recommendation every run; the template never fixes them. What happens when nobody answers is set on the decision block, through Goes ahead and Goes with (see `blocks.md`).
 
 ### 5 · The report
 - Call `list_starter_templates`. If one fits, propose it and adjust rather than starting blank.

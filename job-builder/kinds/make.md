@@ -12,7 +12,7 @@ Produces something for the person to review or publish: blog drafts, social post
 ## Report sections that usually fit
 1. **Summary:** what it made this run.
 2. **Drafts:** `links_and_files`, one per piece.
-3. **Needs you:** a `decision` per piece to approve, change or skip. Never let a publish go ahead on its own.
+3. **Needs you:** a `decision` per piece waiting for a yes. Never let a publish go ahead on its own.
 4. **Ideas for next time:** `notes`, optional.
 
 Voice and style guides belong in reference material, not the instructions.

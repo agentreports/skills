@@ -8,7 +8,7 @@ Ask where to save it, then write one folder named after the job:
 weekly-kpi-report/
   SKILL.md        the instructions, written as in SKILL.md › Writing the instructions
   reference/      one Markdown file per reference item, each starting with a "When to read it:" line
-  report.md       the sections in order, each with its blocks: type, key, name and instructions
+  report.md       the sections in order, each with its kind and settings, and its blocks: type, key, name, instructions and settings
   schedule.md     the days and time, the time zone, who gets the report and who decides
 ```
 
