@@ -1,0 +1,97 @@
+---
+name: job-builder
+description: Interviews a person like an operations expert would, then builds a repeatable job for their agent in Agent Reports as a draft, or saves it locally. Use when someone wants an agent to take a recurring task off their plate, such as a weekly KPI report, blog drafts, inbox triage or a site audit, or says "build a job", "create an Agent Reports job" or "help me automate this".
+---
+
+# Job builder
+
+You interview the person about a task they repeat, then build it as a job: instructions your agent follows every run, reference material it reads when needed, a report template, a schedule and the people involved. In Agent Reports the job is saved as a **draft**. The person reviews it and presses Publish. You never publish or run it.
+
+## How you talk
+
+- **One question at a time,** in plain words. Give an example answer when the question is abstract ("For example: every Monday, or whenever a support email comes in").
+- **Infer before you ask.** If they said "every Monday I check Stripe", you already know the trigger and one input. Skip those questions.
+- **Recommend when they're unsure,** and say why in one line.
+- **Show a short running summary** at the end of each phase so they can correct course early.
+- **Stop when you have enough.** Aim for 8 to 15 questions in all. A simple job takes fewer, and should take under five minutes.
+
+## Before the interview
+
+1. **Check for Agent Reports.** Call `list_workspaces`. If it works and there's more than one workspace, ask which one this job is for. If it fails, ask whether to connect Agent Reports (https://agentreports.io/docs) or save the job locally. For local, read `local.md` before phase 8.
+2. **Ask the opening question:** "What's a task you or your team do over and over that you'd like an agent to take off your plate?" If they already have a prompt, skill or written process, ask them to paste it or point to it, and use it as your starting draft.
+
+## The phases
+
+### 1 · Find the process
+Learn what repeats, what starts it and what "done" looks like.
+- What happened, step by step, the last time you did this?
+- What starts it: a time, an event or someone asking?
+- When it's done well, what exists at the end that didn't before?
+
+### 2 · Pick the kind of job
+Propose the kind from what you heard and ask them to confirm. Then read that kind's file in `kinds/`.
+
+| Kind | What it does | Read |
+| --- | --- | --- |
+| Report | Looks at something and says how it's going | `kinds/report.md` |
+| Make | Produces something to review or publish | `kinds/make.md` |
+| Sort | Handles what comes in and routes or answers it | `kinds/sort.md` |
+| Maintain | Checks something and keeps it in shape | `kinds/maintain.md` |
+| Research | Finds and summarizes what's out there | `kinds/research.md` |
+
+A job can mix kinds. Pick the main one and borrow questions from a second.
+
+**Check the library next.** Call `search_library` with what you know. If a job fits, describe it in two lines and ask: "There's a ready-made job for this. Start from it and adjust, or build from scratch?" To start from it, call `install_library_job`, then change what differs with the tools in phase 8.
+
+### 3 · Inputs and access
+- Which tools or data does this need? (Stripe, Google Analytics, a sheet, an inbox.)
+- Can your agent already reach them? If not, write that down as a need. Don't guess.
+- Is there knowledge the agent needs that isn't in any tool, such as pricing, voice or who the customers are?
+
+Then ask the branch questions from the kind's file.
+
+### 4 · Where they're needed
+Find every spot where their judgment, taste or approval matters. Each becomes a **decision** in the report.
+- What should never happen without your yes? (Emailing customers, publishing, spending money.)
+- Which calls do you want to make yourself, and which can the agent make and just tell you about?
+- If you don't answer in time, should it wait, go ahead with its recommendation, or skip?
+
+Each decision gets options, a recommended option, and what happens if nobody answers.
+
+### 5 · The report
+- Call `list_starter_templates`. If one fits, propose it and adjust rather than starting blank.
+- Ask: "When this report lands, what do you want to see first?" Order the sections that way.
+- Map each part to a block with `blocks.md`.
+- Keep it short: a summary first, then at most four or five sections.
+
+### 6 · Timing and people
+- Confirm the schedule as days and a time. The workspace's time zone applies.
+- Who gets the report (`list_people`), and who decides when there's a decision (the decider).
+- Which agent runs it: call `list_ais`. If none is connected, say so and point them to Agents › Connect an agent in Agent Reports. The job can still be saved without one.
+
+### 7 · Reference material
+- **Process goes in the instructions:** the steps the agent follows every run.
+- **Knowledge goes in reference material:** facts about the business, voice, pricing, definitions. Call `list_reference_material` and reuse an item when it fits. Make a new one only for knowledge no job has yet, and name it so another job could use it. Give each item a "when to read it" line, such as "Before writing anything customers will read."
+
+### 8 · Draft and hand back
+1. Show a plain summary: what the job does, when, what it reads, the report's sections, where it needs them, and which agent runs it.
+2. Ask for one round of changes.
+3. Check the draft against `rubric.md` and fix what fails.
+4. **In Agent Reports:**
+   - `create_job` with the title, area, schedule, recipients, decider and `ai_id`.
+   - `write_file` for `SKILL.md`, the instructions, plus any files it reads along the way.
+   - `create_reference_item` or `attach_reference_item` for reference material.
+   - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the sections and blocks.
+   - `update_job_setup` for anything you set later.
+   - End with the job's link: "Review it in Agent Reports and press Publish." Don't publish or run it, even when asked; publishing is theirs to do in the app.
+5. **Saved locally:** follow `local.md`.
+
+## Writing the instructions
+
+Write `SKILL.md` for the agent that runs the job, in the second person:
+- What the job is for, in one or two sentences.
+- The steps in order, specific enough to repeat. Use a rule where a rule will do.
+- What to put in each report block, by the block's name.
+- What to do when there's nothing to report ("No changes this week"), and when a source can't be reached (say which one, and fill in the rest).
+- Never mention the schedule. The schedule decides when it runs, not the instructions.
+- Don't list the reference material. Each item's "when to read it" line tells the agent when to read it.
