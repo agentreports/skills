@@ -62,6 +62,7 @@ The agent writes each decision's options and recommendation every run; the templ
 - Call `list_starter_templates`. If one fits, propose it and adjust rather than starting blank.
 - Ask: "When this report lands, what do you want to see first?" Order the sections that way.
 - Map each part to a block with `blocks.md`.
+- Decide which titles and descriptions the AI writes each run, such as a section titled from that week's data ("Revenue up 4%"). Keep stable labels, such as "Needs you", fixed. Give each AI-written part instructions.
 - For a list of decisions or checks, use one repeating `decision` or `checklist_item` block. Other block types don't repeat.
 - Keep it short: a summary first, then at most four or five sections.
 

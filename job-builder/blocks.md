@@ -7,7 +7,7 @@ A report template is a list of sections. Each section is a titled group of block
 | What the person wants | Block type | Notes |
 | --- | --- | --- |
 | A one-line verdict | `summary` | Put it first. One or two sentences. |
-| Numbers against last time or a goal | `kpi_numbers` | Each number gets a source, a timeframe and which direction is good. |
+| Numbers against last time or a goal | `kpi_numbers` | One entry per metric in `settings.values`, each with a source and which direction is good (see KPI numbers). |
 | A trend over time | `chart` | Use when the shape matters more than the number. |
 | Rows of things, such as leads or pages | `table` | Keep columns few; wide tables are hard on phones and in email. |
 | Progress toward a goal | `progress_meter` | A goal and how far along it is. Use it only for a goal. |
@@ -27,8 +27,35 @@ A report template is a list of sections. Each section is a titled group of block
 ## Titles and descriptions
 
 Sections and blocks both have an optional title and description.
-- **Section:** `name`, `show_name` (on by default) and `intro`.
+- **Section and section header:** `name` (the title), `show_name` (on by default), `intro` (the description) and `nav_label`, which names it in the report's nav instead of its title.
 - **Block:** `name`, `show_name` (off by default) and `description`. A new block shows neither until you turn them on.
+- Descriptions are Markdown: bold, italics, links and lists.
+
+## Titles and descriptions the AI writes
+
+A section, section header or block can have its title, its description or both written by the AI each run:
+
+```json
+"writing": {
+  "title": { "ai": true, "instructions": "Name the biggest change, such as \"Revenue up 4%\"." },
+  "description": { "ai": true, "instructions": "One sentence on why it moved." }
+}
+```
+
+- Leave a part out to keep it fixed.
+- The fixed text (`name`, `intro` or `description`) is the fallback when the AI sends nothing, so still fill it in.
+- Give every AI-written part `instructions`: what to base it on and how long it is.
+- Each run, `get_job` lists these parts as `you_write`, and the AI sends them in `submit_report`'s `titles`, keyed by block key or section key (`section_<position>`), such as `{"section_2": {"title": "…", "description": "…"}}`.
+
+## KPI numbers
+
+A `kpi_numbers` block lists its metrics in `settings.values`, one entry per metric, in order. Each entry has:
+- `label`: the metric's name.
+- `format`: `number`, `currency`, `percentage` or `duration`.
+- `source`: `{ name, url }`, where the number comes from.
+- `good`: `up`, `down` or `neither`, which direction is good.
+- `context`: at most one label, for a second comparison, such as "vs. goal".
+- `instructions`: how the AI fills that metric, including its timeframe.
 
 ## Repeating blocks
 
