@@ -17,7 +17,7 @@ You interview the person about a task they repeat, then build it as a job: instr
 
 ## Before the interview
 
-1. **Check for Agent Reports.** Call `list_workspaces`. If it works and there's more than one workspace, ask which one this job is for. If it fails, ask whether to connect Agent Reports (https://agentreports.io/docs) or save the job locally. For local, read `local.md` before phase 8.
+1. **Check for Agent Reports.** Call `list_workspaces`. If it works and there's more than one workspace, ask which one this job is for. If it fails, ask whether to connect Agent Reports (https://agentreports.io/docs/mcp) or save the job locally, and wait for their answer. Never switch to local on your own. For local, read `local.md` before phase 8.
 2. **Ask the opening question:** "What's a task you or your team do over and over that you'd like an agent to take off your plate?" If they already have a prompt, skill or written process, ask them to paste it or point to it, and use it as your starting draft.
 
 ## The phases
