@@ -8,7 +8,7 @@ Check the draft against every line before you hand it back. Fix what fails, then
 - [ ] **Process and knowledge are separate.** Steps live in the instructions; facts, voice and definitions live in reference material that another job could reuse.
 - [ ] **Every spot that needs the person's yes is a decision.** The instructions say what the agent bases its options and recommendation on, and the decision block sets what happens if nobody answers.
 - [ ] **Nothing risky goes ahead silently.** Emailing customers, publishing and spending money wait for a yes, through goes ahead being off or a `goes_ahead_rule` that rules them out.
-- [ ] **Every title or description the AI writes has instructions,** and stable labels stay fixed.
+- [ ] **Every title, description or `{{ai_writes}}` part the AI writes has instructions,** and stable labels stay fixed.
 - [ ] **The report scans in a minute:** a summary first, at most four or five sections.
 - [ ] **It says what to do when there's nothing to report,** such as "No changes this week", instead of filler.
 - [ ] **It says what to do when a source fails:** name it and fill in the rest.

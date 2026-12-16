@@ -1,6 +1,28 @@
 # Report blocks
 
-A report template is a list of sections. Each section is a titled group of blocks with a layout, and the agent fills each block by its `key` every run. Read the template with `get_template` and save it whole with `update_template`.
+A report template is a list of sections. Each section is a titled group of blocks with a layout, and the agent fills each block by its `key` every run. Above the sections, every report opens with its title, an Overview and a Needs you list, which the template sets through `header` and `needs_you` (see The report's opening). Read the template with `get_template` and save it whole with `update_template`.
+
+## The report's opening
+
+**Title and Overview** (`header`):
+- The report title is fixed by default, from `title_pattern` (such as `{{job_name}} {{period}}`). For a title the AI writes each run, set `header.writing.title` with instructions; `title_pattern` stays its fallback. An AI-written title also shows in the Inbox, in search, in the browser tab and as `{{report_title}}` in the email.
+- `name` heads the Overview card (Overview by default) and names it in the nav. `nav_label` names it in the nav instead, and `nav_hidden: true` leaves it out of the nav.
+- `intro` is the overview, in Markdown. The AI writes it each run by default (`writing.description`); give it instructions, or leave `description` out of `writing` to keep `intro` fixed. Send `writing` back as `get_template` gave it, or the overview turns fixed.
+- `web.overview: false` hides the overview on the report page; the title always shows there. `email.title` and `email.overview` set to `false` leave either out of the email.
+- The headline is always AI-written; there's no setting for it.
+
+**Needs you** (`needs_you`): the decisions waiting on the reader, gathered from every decision block.
+- `name` (Needs you by default), `intro` (its description), `nav_label` and `nav_hidden` work as on the header.
+- `writing` takes a description only, for an intro the AI writes each run. The name stays fixed.
+- `web: { list, status }` and `email: { list, status }` show or hide the list and the status line, such as "👉 2 items need you", which caps the top of the Overview card. By default the list shows on both, and the status line shows in email only.
+
+## The report email
+
+Set the email's From name, subject and preheader with `set_email_template`. They mix text and tags, such as `{{report_title}}`, `{{job_name}}`, `{{period}}`, `{{date}}`, `{{headline}}` and `{{your_status}}`; the tool's description lists them all. The subject can't use the headline or status tags (`{{headline}}`, `{{your_status}}`, `{{needs_you_count}}`, `{{status_emoji}}`, `{{item_count}}`); put those in the preheader.
+
+- `{{ai_writes}}` marks a part the AI writes each run, such as `{{job_name}} · {{ai_writes}}`. Tell it how with `subject_instructions` or `preheader_instructions` (in the template, `email_instructions: { subject, preheader }`).
+- When the AI sends nothing for it, the tag drops out with its separator (" · ", " - " or " | ").
+- An empty string resets a field to its default.
 
 ## Pick a block
 
@@ -27,13 +49,13 @@ A report template is a list of sections. Each section is a titled group of block
 ## Titles and descriptions
 
 Sections and blocks both have an optional title and description.
-- **Section and section header:** `name` (the title), `show_name` (on by default), `intro` (the description) and `nav_label`, which names it in the report's nav instead of its title.
+- **Section and section header:** `name` (the title), `show_name` (on by default), `intro` (the description) and `nav_label`, which names it in the report's nav instead of its title. `settings.hide_from_nav: true` leaves it out of the nav.
 - **Block:** `name`, `show_name` (off by default) and `description`. A new block shows neither until you turn them on.
 - Descriptions are Markdown: bold, italics, links and lists.
 
 ## Titles and descriptions the AI writes
 
-A section, section header or block can have its title, its description or both written by the AI each run:
+A section, section header or block can have its title, its description or both written by the AI each run. The header and Needs you take `writing` the same way (see The report's opening):
 
 ```json
 "writing": {
@@ -57,6 +79,14 @@ A `kpi_numbers` block lists its metrics in `settings.values`, one entry per metr
 - `context`: at most one label, for a second comparison, such as "vs. goal".
 - `instructions`: how the AI fills that metric, including its timeframe.
 
+`settings.columns` sets how many metrics sit across: 1, 2 or 3. By default it's as many as the block has, up to 3.
+
+## Details
+
+A block can carry Details: more under it that readers open, such as the rows behind a number or the steps the agent took. Set `settings.details: true` and say what goes there in `settings.details_instructions`. Decision and `static_text` blocks don't take Details.
+
+In the email, `layout.email.details` is `link` (the default: a link to the report) or `full` (the Details in the email itself).
+
 ## Repeating blocks
 
 - Only `decision` and `checklist_item` blocks can repeat. Set `settings.repeats: true` and the agent files a list for that block each run, as many as it needs. `update_template` rejects `repeats` on any other block type.
@@ -71,11 +101,13 @@ Every decision is numbered in reading order, so people can answer by number by e
 A `decision` block's settings:
 - `repeats: true` lets the agent file as many decisions as it needs. Use it for a "Needs you" block, so each decision gets its own card.
 - `kinds` limits which types the agent may pick: `choice`, `approve`, `final_look`, `you_do_it`, `now_after`, `fyi`. Leave it off to allow any type.
-- `later: true` shows a Later button, so the person can push it to a later report. It's on by default.
+- `later` is Allow pushing: readers can push a decision to a later month. It's on by default; `false` turns it off.
 - `goes_ahead: true` with `goes_ahead_after: N` and `goes_ahead_unit: "days"` or `"hours"` (days by default) means the decision goes ahead if nobody answers in that time.
 - `goes_with` says what happens then: `"recommended"` (the default) takes the recommendation, `"runner_up"` takes the next option, `"approve"` approves it, and `"skip"` closes it as Skipped so the agent drops it.
 - `goes_ahead_rule` tells the agent, in plain words, which of the block's decisions may go ahead. The app's default is "Only for small, reversible changes: copy edits, ordering, layout fixes. Never for anything that costs money, publishes, or emails people." When filing, the agent sends `"goes_ahead": false` on any decision the rule rules out. `you_do_it` decisions never go ahead.
 - Leave goes ahead off for anything risky, such as emailing customers, publishing or spending money; those wait.
+- `web_statuses`, on a repeating block, picks which statuses its list shows by default on the report page: `needs_you`, `with_agent`, `fyi`, `done`, `closed`. All by default, and Needs you always shows. Readers can still change the filter.
+- `email_statuses` picks which of the block's decisions the report email lists, from the same statuses. All but `closed` by default. Needs you decisions are always emailed, and the answers email lists every answered decision whatever this says.
 
 ## Writing each block's instructions
 

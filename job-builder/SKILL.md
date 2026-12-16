@@ -61,6 +61,8 @@ The agent writes each decision's options and recommendation every run; the templ
 ### 5 · The report
 - Call `list_starter_templates`. If one fits, propose it and adjust rather than starting blank.
 - Ask: "When this report lands, what do you want to see first?" Order the sections that way.
+- Set the opening: whether the report title is fixed or AI-written, what the Overview says, and where Needs you and its status line show (see `blocks.md` › The report's opening).
+- Set the email's subject and preheader, with an `{{ai_writes}}` part where a fixed line won't do (see `blocks.md` › The report email).
 - Map each part to a block with `blocks.md`.
 - Decide which titles and descriptions the AI writes each run, such as a section titled from that week's data ("Revenue up 4%"). Keep stable labels, such as "Needs you", fixed. Give each AI-written part instructions.
 - For a list of decisions or checks, use one repeating `decision` or `checklist_item` block. Other block types don't repeat.
@@ -83,7 +85,8 @@ The agent writes each decision's options and recommendation every run; the templ
    - `create_job` with the title, area, schedule, recipients, decider and `ai_id`.
    - `write_file` for `SKILL.md`, the instructions, plus any files it reads along the way.
    - `create_reference_item` or `attach_reference_item` for reference material.
-   - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the sections and blocks.
+   - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the header, Needs you, sections and blocks.
+   - `set_email_template` for the From name, subject and preheader, with `subject_instructions` or `preheader_instructions` for any `{{ai_writes}}` part.
    - `update_job_setup` for anything you set later.
    - End with the job's link: "Review it in Agent Reports and press Publish." Don't publish or run it, even when asked; publishing is theirs to do in the app.
 5. **Saved locally:** follow `local.md`.
