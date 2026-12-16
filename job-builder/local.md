@@ -17,7 +17,7 @@ weekly-kpi-report/
 
 `report-template.json` holds the whole template: the title pattern, `header` and `needs_you`, the email subject, preheader and `email_instructions`, then the sections in order with their blocks.
 
-`job.json` holds the `title`, `description`, `schedule_kind`, `schedule_days` and `run_time` in the form `create_job` takes, plus `recipients` and `decider` by email, since there's no account to look people up in yet.
+`job.json` holds the `title` and `description`; the schedule as `schedule_kind` (`weekly`, `daily`, `custom` or `on_demand`), `schedule_days` (lowercase day names, such as `["monday", "thursday"]`) and `run_time` ("HH:MM", such as "08:00"); and `recipients` and `decider` by email, since there's no account to look people up in yet.
 
 End with: "This job is saved in [folder]. To run it on a schedule and get reports, connect Agent Reports (https://agentreports.io/docs/mcp) and ask me to push this job."
 
