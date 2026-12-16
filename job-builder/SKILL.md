@@ -62,6 +62,7 @@ The agent writes each decision's options and recommendation every run; the templ
 - Call `list_starter_templates`. If one fits, propose it and adjust rather than starting blank.
 - Ask: "When this report lands, what do you want to see first?" Order the sections that way.
 - Map each part to a block with `blocks.md`.
+- For a list of decisions or checks, use one repeating `decision` or `checklist_item` block. Other block types don't repeat.
 - Keep it short: a summary first, then at most four or five sections.
 
 ### 6 · Timing and people

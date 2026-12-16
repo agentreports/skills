@@ -12,7 +12,7 @@ Handles what comes in and routes or answers it: a support inbox, leads, applicat
 ## Report sections that usually fit
 1. **Summary:** how many came in and what stood out.
 2. **Handled:** a `table` of what it sorted and where each went.
-3. **Needs you:** a repeating section of `decision` blocks, one per reply or call waiting for a yes.
+3. **Needs you:** a repeating `decision` block, one decision per reply or call waiting for a yes.
 4. **Patterns:** `notes` on anything recurring.
 
 Reply templates and routing rules belong in reference material.

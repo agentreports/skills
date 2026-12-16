@@ -10,6 +10,6 @@ Checks something and keeps it in shape: a site audit, broken links, stale docs, 
 
 ## Report sections that usually fit
 1. **Summary:** healthy or not, in a line.
-2. **Checks:** a repeating section with a `checklist_item` per check, or a `progress_meter` for a score.
+2. **Checks:** a repeating `checklist_item` block with one item per check and a tally bar, or a `progress_meter` for a score against a goal.
 3. **Fixed:** `links_and_files` for what it changed, such as pull requests.
 4. **Needs you:** `decision` blocks for fixes it shouldn't make alone.

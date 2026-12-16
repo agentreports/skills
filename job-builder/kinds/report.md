@@ -13,4 +13,4 @@ Looks at something and says how it's going: weekly KPIs, uptime, ad spend.
 1. **Summary:** the one-line verdict.
 2. **Numbers:** `kpi_numbers`, each with its comparison and good direction; a `chart` beside it when the trend matters.
 3. **What moved and why:** `notes`.
-4. **Needs you:** a repeating section of `decision` blocks for anything that needs a call.
+4. **Needs you:** a repeating `decision` block for anything that needs a call.
