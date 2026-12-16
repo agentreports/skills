@@ -83,7 +83,7 @@ The agent writes each decision's options and recommendation every run; the templ
 3. Check the draft against `rubric.md` and fix what fails.
 4. **In Agent Reports:**
    - `create_job` with the title, area, schedule, recipients, decider and `ai_id`.
-   - `write_file` for `SKILL.md`, the instructions, plus any files it reads along the way.
+   - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way.
    - `create_reference_item` or `attach_reference_item` for reference material.
    - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the header, Needs you, sections and blocks.
    - `set_email_template` for the From name, subject and preheader, with `subject_instructions` or `preheader_instructions` for any `{{ai_writes}}` part.
@@ -93,7 +93,7 @@ The agent writes each decision's options and recommendation every run; the templ
 
 ## Writing the instructions
 
-Write `SKILL.md` for the agent that runs the job, in the second person:
+Write `INSTRUCTIONS.md` for the agent that runs the job, in the second person:
 - What the job is for, in one or two sentences.
 - The steps in order, specific enough to repeat. Use a rule where a rule will do.
 - What to put in each report block, by the block's name.
