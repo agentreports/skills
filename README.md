@@ -15,4 +15,4 @@ cp -r /tmp/agentreports-skills/job-builder ~/.claude/skills/
 
 Then ask your agent to build a job. Without Agent Reports connected, it can save the job as a folder you push later.
 
-**Through the MCP:** once your agent is connected to Agent Reports (https://agentreports.io/docs/mcp), there's nothing to install. Ask it to build a job, and it reads this guide through the `get_job_builder_guide` tool. The guide comes straight from `main` here.
+**Through the MCP:** once your agent is connected to Agent Reports (https://agentreports.io/docs/connect-your-agent), there's nothing to install. Ask it to build a job, and it reads this guide through the `get_job_builder_guide` tool. The guide comes straight from `main` here.

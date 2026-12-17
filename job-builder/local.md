@@ -19,7 +19,7 @@ weekly-kpi-report/
 
 `job.json` holds the `title` and `description`; the schedule as `schedule_kind` (`weekly`, `daily`, `custom` or `on_demand`), `schedule_days` (lowercase day names, such as `["monday", "thursday"]`) and `run_time` ("HH:MM", such as "08:00"); and `recipients` and `decider` by email, since there's no account to look people up in yet.
 
-End with: "This job is saved in [folder]. To run it on a schedule and get reports, connect Agent Reports (https://agentreports.io/docs/mcp) and ask me to push this job."
+End with: "This job is saved in [folder]. To run it on a schedule and get reports, connect Agent Reports (https://agentreports.io/docs/connect-your-agent) and ask me to push this job."
 
 ## Pushing a saved job later
 
