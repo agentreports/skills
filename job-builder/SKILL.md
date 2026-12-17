@@ -78,7 +78,9 @@ The agent writes each decision's options and recommendation every run; the templ
 - Keep it short: a summary first, then at most four or five sections.
 
 ### 6 · Timing and people
-- Confirm the schedule as days and a time. The workspace's time zone applies.
+- Ask how often it runs: once (on a date), weekly (every 1–12 weeks on chosen days; every day is all seven, weekdays is Mon–Fri), monthly (every 1–12 months on a day of the month or the last day), yearly (on a month and day), or on demand. Then ask the time, and whether it should stop on an end date. The 29th–31st run on the last day of shorter months. The workspace's time zone applies. A library job comes with a suggested schedule; confirm it or change it.
+- Send it as one `schedule` object with only the fields its kind uses: `once` takes `date` and `time`; `weekly` takes `every`, `weekdays` (such as `["mon", "thu"]`) and `time`; `monthly` takes `every`, `day_of_month` (1–31 or `"last"`) and `time`; `yearly` takes `month`, `day_of_month` and `time`; `on_demand` takes none. Repeating kinds also take `starts_on` (defaults to today) and `ends_on`. `every` defaults to 1, and `time` is "HH:MM". For example: `{ "repeat": "weekly", "every": 2, "weekdays": ["mon", "thu"], "time": "15:00", "ends_on": "2027-06-30" }`.
+- If a schedule is refused, fix every problem it lists. Read back the saved schedule's `label`, such as "Every 2 weeks on Mon, Thu 3:00 PM", and its `next_run_at` to confirm.
 - Who gets the report (`list_people`), and who decides when there's a decision (the decider).
 - Which agent runs it: call `list_ais`. If none is connected, say so and point them to Agents › Connect an agent in Agent Reports. The job can still be saved without one.
 - Improvements: after runs, the agent suggests changes to the job's instructions and reference material. Ask whether people approve each one first (`improvements_mode: "ask_first"`, recommended) or the agent applies them without asking (`"apply"`), and which Owners and Members get the weekly improvements email (`improvement_watcher_ids`, from `list_people`).

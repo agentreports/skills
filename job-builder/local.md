@@ -17,7 +17,7 @@ weekly-kpi-report/
 
 `report-template.json` holds the whole template: the title pattern, `header` and `needs_you`, the email subject, preheader and `email_instructions`, then the sections in order with their blocks.
 
-`job.json` holds the `title` and `description`; the schedule as `schedule_kind` (`weekly`, `daily`, `custom` or `on_demand`), `schedule_days` (lowercase day names, such as `["monday", "thursday"]`) and `run_time` ("HH:MM", such as "08:00"); `improvements_mode` (`ask_first` or `apply`); and `recipients`, `decider` and `improvement_watchers` by email, since there's no account to look people up in yet.
+`job.json` holds the `title` and `description`; a suggested `schedule`, the object `create_job` takes without `starts_on` and `ends_on` (see SKILL.md › Timing and people), such as `{ "repeat": "weekly", "every": 1, "weekdays": ["mon", "thu"], "time": "08:00" }`; `improvements_mode` (`ask_first` or `apply`); and `recipients`, `decider` and `improvement_watchers` by email, since there's no account to look people up in yet.
 
 End with: "This job is saved in [folder]. To run it on a schedule and get reports, connect Agent Reports (https://agentreports.io/docs/connect-your-agent) and ask me to push this job."
 
@@ -27,7 +27,7 @@ When the person connects Agent Reports and asks you to push it:
 
 1. Read the whole folder first.
 2. `list_workspaces`, and ask which workspace if there are several.
-3. `create_job` with the title, description, schedule and `improvements_mode` from `job.json`. If it fails at the job limit, follow SKILL.md › Job limit.
+3. `create_job` with the title, description, schedule and `improvements_mode` from `job.json`. Ask whether the schedule should start later than today or stop on an end date, and add `starts_on` or `ends_on` if so. If it fails at the job limit, follow SKILL.md › Job limit.
 4. `write_file` for `INSTRUCTIONS.md` and any other instruction files. They go live when the person publishes the job.
 5. `list_reference_material`; reuse matching items with `attach_reference_item`, and add the rest from `reference/` with `create_reference_item`.
 6. `update_template` with `report-template.json`. It saves the draft template only. Then `set_email_template` for its email lines.
