@@ -18,7 +18,16 @@ You interview the person about a task they repeat, then build it as a job: instr
 ## Before the interview
 
 1. **Check for Agent Reports.** Call `list_workspaces`. If it works and there's more than one workspace, ask which one this job is for. If it fails, ask whether to connect Agent Reports (https://agentreports.io/docs/connect-your-agent) or save the job locally, and wait for their answer. Never switch to local on your own. For local, read `local.md` before phase 8.
-2. **Ask the opening question:** "What's a task you or your team do over and over that you'd like an agent to take off your plate?" If they already have a prompt, skill or written process, ask them to paste it or point to it, and use it as your starting draft.
+2. **Check room for a job.** Call `get_billing`. If the account already has as many jobs as its plan allows, follow Job limit below before you interview.
+3. **Ask the opening question:** "What's a task you or your team do over and over that you'd like an agent to take off your plate?" If they already have a prompt, skill or written process, ask them to paste it or point to it, and use it as your starting draft. Ask whether it lives in a GitHub repo; if it does, find the folder or file with `list_repos` and link it in phase 8 instead of copying it.
+
+## Job limit
+
+Plans cap the jobs in an account: Free 5, Pro 25 ($49/month), Business 100 ($99/month). Creating or installing a job fails at the cap. When they're at it, tell them their plan and usage from `get_billing`, then:
+- **Owner:** they upgrade in Agent Reports under Settings › Account › Billing.
+- **Member:** only the Owner changes the plan. Offer to ask them with `ask_owner_to_upgrade` (`limit: "jobs"`), which emails the Owner; call it only after they say yes.
+- Offer to save the job locally (`local.md`) and push it once there's room.
+- Only if they'd rather have the job built for them, mention that the Agent Reports team builds custom jobs: $950 for one, $1,900 for up to three, at https://agentreports.app/custom-job.
 
 ## The phases
 
@@ -61,10 +70,10 @@ The agent writes each decision's options and recommendation every run; the templ
 ### 5 · The report
 - Call `list_starter_templates`. If one fits, propose it and adjust rather than starting blank.
 - Ask: "When this report lands, what do you want to see first?" Order the sections that way.
-- Set the opening: whether the report title is fixed or AI-written, what the Overview says, and where Needs you and its status line show (see `blocks.md` › The report's opening).
+- Set the opening: whether the report title is fixed or written by the agent, what the Overview says, and where Needs you and its status line show (see `blocks.md` › The report's opening).
 - Set the email's subject and preheader, with an `{{ai_writes}}` part where a fixed line won't do (see `blocks.md` › The report email).
 - Map each part to a block with `blocks.md`.
-- Decide which titles and descriptions the AI writes each run, such as a section titled from that week's data ("Revenue up 4%"). Keep stable labels, such as "Needs you", fixed. Give each AI-written part instructions.
+- Decide which titles and descriptions the agent writes each run, such as a section titled from that week's data ("Revenue up 4%"). Keep stable labels, such as "Needs you", fixed. Give each part the agent writes instructions.
 - For a list of decisions or checks, use one repeating `decision` or `checklist_item` block. Other block types don't repeat.
 - Keep it short: a summary first, then at most four or five sections.
 
@@ -72,19 +81,20 @@ The agent writes each decision's options and recommendation every run; the templ
 - Confirm the schedule as days and a time. The workspace's time zone applies.
 - Who gets the report (`list_people`), and who decides when there's a decision (the decider).
 - Which agent runs it: call `list_ais`. If none is connected, say so and point them to Agents › Connect an agent in Agent Reports. The job can still be saved without one.
+- Improvements: after runs, the agent suggests changes to the job's instructions and reference material. Ask whether people approve each one first (`improvements_mode: "ask_first"`, recommended) or the agent applies them without asking (`"apply"`), and which Owners and Members get the weekly improvements email (`improvement_watcher_ids`, from `list_people`).
 
 ### 7 · Reference material
 - **Process goes in the instructions:** the steps the agent follows every run.
-- **Knowledge goes in reference material:** facts about the business, voice, pricing, definitions. Call `list_reference_material` and reuse an item when it fits. Make a new one only for knowledge no job has yet, and name it so another job could use it. Give each item a "when to read it" line, such as "Before writing anything customers will read."
+- **Knowledge goes in reference material:** facts about the business, voice, pricing, definitions. Call `list_reference_material` and reuse an item when it fits. Make a new one only for knowledge no job has yet, and name it so another job could use it. If the knowledge already lives in a GitHub repo, link the item to it instead of copying it. Give each item a "when to read it" line, such as "Before writing anything customers will read."
 
 ### 8 · Draft and hand back
 1. Show a plain summary: what the job does, when, what it reads, the report's sections, where it needs them, and which agent runs it.
 2. Ask for one round of changes.
 3. Check the draft against `rubric.md` and fix what fails.
 4. **In Agent Reports:**
-   - `create_job` with the title, area, schedule, recipients, decider and `ai_id`.
-   - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way.
-   - `create_reference_item` or `attach_reference_item` for reference material.
+   - `create_job` with the title, area, schedule, `recipient_ids`, `decider_id`, `ai_id`, `improvements_mode` and `improvement_watcher_ids`. If it fails at the job limit, see Job limit.
+   - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way. If the instructions live in a repo, `link_repo` the job to that folder or file instead.
+   - `create_reference_item` or `attach_reference_item` for reference material. For material in a repo, create the item, then `link_repo` it with its `item_id`.
    - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the header, Needs you, sections and blocks.
    - `set_email_template` for the From name, subject and preheader, with `subject_instructions` or `preheader_instructions` for any `{{ai_writes}}` part.
    - `update_job_setup` for anything you set later.
@@ -93,7 +103,7 @@ The agent writes each decision's options and recommendation every run; the templ
 
 ## Writing the instructions
 
-Write `INSTRUCTIONS.md` for the agent that runs the job, in the second person:
+Write `INSTRUCTIONS.md` for the agent that runs the job, in the second person. Name it `INSTRUCTIONS.md` even when you start from a `SKILL.md` they gave you; leave files linked from a repo as they are. It covers:
 - What the job is for, in one or two sentences.
 - The steps in order, specific enough to repeat. Use a rule where a rule will do.
 - What to put in each report block, by the block's name.

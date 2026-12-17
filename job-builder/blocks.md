@@ -5,23 +5,23 @@ A report template is a list of sections. Each section is a titled group of block
 ## The report's opening
 
 **Title and Overview** (`header`):
-- The report title is fixed by default, from `title_pattern` (such as `{{job_name}} {{period}}`). For a title the AI writes each run, set `header.writing.title` with instructions; `title_pattern` stays its fallback. An AI-written title also shows in the Inbox, in search, in the browser tab and as `{{report_title}}` in the email.
+- The report title is fixed by default, from `title_pattern` (such as `{{job_name}} {{period}}`). For a title the agent writes each run, set `header.writing.title` with instructions; `title_pattern` stays its fallback. A title the agent writes also shows in the Inbox, in search, in the browser tab and as `{{report_title}}` in the email.
 - `name` heads the Overview card (Overview by default) and names it in the nav. `nav_label` names it in the nav instead, and `nav_hidden: true` leaves it out of the nav.
-- `intro` is the overview, in Markdown. The AI writes it each run by default (`writing.description`); give it instructions, or leave `description` out of `writing` to keep `intro` fixed. Send `writing` back as `get_template` gave it, or the overview turns fixed.
+- `intro` is the overview, in Markdown. The agent writes it each run by default (`writing.description`); give it instructions, or leave `description` out of `writing` to keep `intro` fixed. Send `writing` back as `get_template` gave it, or the overview turns fixed.
 - `web.overview: false` hides the overview on the report page; the title always shows there. `email.title` and `email.overview` set to `false` leave either out of the email.
-- The headline is always AI-written; there's no setting for it.
+- The headline is always written by the agent; there's no setting for it.
 
 **Needs you** (`needs_you`): the decisions waiting on the reader, gathered from every decision block.
 - `name` (Needs you by default), `intro` (its description), `nav_label` and `nav_hidden` work as on the header.
-- `writing` takes a description only, for an intro the AI writes each run. The name stays fixed.
+- `writing` takes a description only, for an intro the agent writes each run. The name stays fixed.
 - `web: { list, status }` and `email: { list, status }` show or hide the list and the status line, such as "👉 2 items need you", which caps the top of the Overview card. By default the list shows on both, and the status line shows in email only.
 
 ## The report email
 
 Set the email's From name, subject and preheader with `set_email_template`. They mix text and tags, such as `{{report_title}}`, `{{job_name}}`, `{{period}}`, `{{date}}`, `{{headline}}` and `{{your_status}}`; the tool's description lists them all. The subject can't use the headline or status tags (`{{headline}}`, `{{your_status}}`, `{{needs_you_count}}`, `{{status_emoji}}`, `{{item_count}}`); put those in the preheader.
 
-- `{{ai_writes}}` marks a part the AI writes each run, such as `{{job_name}} · {{ai_writes}}`. Tell it how with `subject_instructions` or `preheader_instructions` (in the template, `email_instructions: { subject, preheader }`).
-- When the AI sends nothing for it, the tag drops out with its separator (" · ", " - " or " | ").
+- `{{ai_writes}}` marks a part the agent writes each run, such as `{{job_name}} · {{ai_writes}}`. Tell it how with `subject_instructions` or `preheader_instructions` (in the template, `email_instructions: { subject, preheader }`).
+- When the agent sends nothing for it, the tag drops out with its separator (" · ", " - " or " | ").
 - An empty string resets a field to its default.
 
 ## Pick a block
@@ -53,9 +53,9 @@ Sections and blocks both have an optional title and description.
 - **Block:** `name`, `show_name` (off by default) and `description`. A new block shows neither until you turn them on.
 - Descriptions are Markdown: bold, italics, links and lists.
 
-## Titles and descriptions the AI writes
+## Titles and descriptions the agent writes
 
-A section, section header or block can have its title, its description or both written by the AI each run. The header and Needs you take `writing` the same way (see The report's opening):
+A section, section header or block can have its title, its description or both written by the agent each run. The header and Needs you take `writing` the same way (see The report's opening):
 
 ```json
 "writing": {
@@ -65,9 +65,9 @@ A section, section header or block can have its title, its description or both w
 ```
 
 - Leave a part out to keep it fixed.
-- The fixed text (`name`, `intro` or `description`) is the fallback when the AI sends nothing, so still fill it in.
-- Give every AI-written part `instructions`: what to base it on and how long it is.
-- Each run, `get_job` lists these parts as `you_write`, and the AI sends them in `submit_report`'s `titles`, keyed by block key or section key (`section_<position>`), such as `{"section_2": {"title": "…", "description": "…"}}`.
+- The fixed text (`name`, `intro` or `description`) is the fallback when the agent sends nothing, so still fill it in.
+- Give every part the agent writes `instructions`: what to base it on and how long it is.
+- Each run, `get_job` lists these parts as `you_write`, and the agent sends them in `submit_report`'s `titles`, keyed by block key or section key (`section_<position>`), such as `{"section_2": {"title": "…", "description": "…"}}`.
 
 ## KPI numbers
 
@@ -77,7 +77,7 @@ A `kpi_numbers` block lists its metrics in `settings.values`, one entry per metr
 - `source`: `{ name, url }`, where the number comes from.
 - `good`: `up`, `down` or `neither`, which direction is good.
 - `context`: at most one label, for a second comparison, such as "vs. goal".
-- `instructions`: how the AI fills that metric, including its timeframe.
+- `instructions`: how the agent fills that metric, including its timeframe.
 
 `settings.columns` sets how many metrics sit across: 1, 2 or 3. By default it's as many as the block has, up to 3.
 
