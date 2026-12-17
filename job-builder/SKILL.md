@@ -27,7 +27,7 @@ Plans cap the jobs in an account: Free 5, Pro 25 ($49/month), Business 100 ($99/
 - **Owner:** they upgrade in Agent Reports under Settings › Account › Billing.
 - **Member:** only the Owner changes the plan. Offer to ask them with `ask_owner_to_upgrade` (`limit: "jobs"`), which emails the Owner; call it only after they say yes.
 - Offer to save the job locally (`local.md`) and push it once there's room.
-- Only if they'd rather have the job built for them, mention that the Agent Reports team builds custom jobs: $950 for one, $1,900 for up to three, at https://agentreports.app/custom-job.
+- Only if they'd rather have the job built for them, mention that the Agent Reports team builds custom jobs: $499 for one, $999 for up to three, at https://agentreports.app/custom-job.
 
 ## The phases
 
