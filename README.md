@@ -2,17 +2,50 @@
 
 Agent skills for [Agent Reports](https://agentreports.io), where your agents report.
 
-- [`job-builder/`](job-builder/SKILL.md): interviews you about a task you repeat, then builds it as a job in Agent Reports as a draft, or saves it locally. Your agent can also read it through the `get_job_builder_guide` tool once it's connected to Agent Reports.
+- [`job-builder/`](job-builder/SKILL.md): interviews you about a task you repeat, then builds it as a job in Agent Reports as a draft.
 
-## Install the job builder
+## Build a job: connect Agent Reports
 
-**From GitHub:** copy the `job-builder/` folder into your agent's skills folder, such as `~/.claude/skills/` or `.agents/skills/`:
+This is the recommended way, and there's nothing to install.
+
+1. Connect your agent to Agent Reports: https://agentreports.io/docs/connect-your-agent
+2. Ask it to build a job, such as "Every Monday I check Stripe and write a summary for the team. Take that off my plate."
+
+Your agent reads the job builder from this repo through Agent Reports' `get_job_builder_guide` tool. It works in any chat or repo, and you always get the latest version.
+
+## Customize it locally
+
+Install the job builder only if you want to change how it guides job building. A local copy is yours to edit, and it won't get our updates automatically. Once it's installed, your agent follows your copy instead of ours.
+
+**Claude Code:** install the plugin:
+
+```
+/plugin marketplace add agentreports/skills
+/plugin install job-builder@agentreports
+```
+
+Updating the plugin replaces it with our latest version, so to edit it, copy the folder into your skills folder instead:
 
 ```
 git clone https://github.com/agentreports/skills /tmp/agentreports-skills
+mkdir -p ~/.claude/skills
 cp -r /tmp/agentreports-skills/job-builder ~/.claude/skills/
 ```
 
-Then ask your agent to build a job. Without Agent Reports connected, it can save the job as a folder you push later.
+**Amp:** run `amp skill add agentreports/skills --global`, or copy `job-builder/` into `~/.config/agents/skills/`. For one project, copy it into that repo's `.agents/skills/`.
 
-**Through the MCP:** once your agent is connected to Agent Reports (https://agentreports.io/docs/connect-your-agent), there's nothing to install. Ask it to build a job, and it reads this guide through the `get_job_builder_guide` tool. The guide comes straight from `main` here.
+**Codex:** copy `job-builder/` into `~/.agents/skills/`, or into a repo's `.agents/skills/` for one project:
+
+```
+git clone https://github.com/agentreports/skills /tmp/agentreports-skills
+mkdir -p ~/.agents/skills
+cp -r /tmp/agentreports-skills/job-builder ~/.agents/skills/
+```
+
+**Claude.ai:**
+
+1. Download [job-builder.zip](https://github.com/agentreports/skills/releases/download/job-builder/job-builder.zip). It rebuilds whenever the job builder changes here.
+2. In Claude.ai, make sure Settings › Capabilities › Code execution and file creation is on.
+3. Go to Plugins, click Add, then Upload plugin, and pick the zip. If your sidebar still shows Customize, go to Customize › Skills, click +, then Create skill › Upload a skill.
+
+To edit it, unzip it, change the files, and zip the `job-builder` folder again before you upload it.

@@ -1,0 +1,27 @@
+# Rebuilds job-builder.zip, the upload for Claude.ai, whenever the skill
+# changes, and attaches it to the "job-builder" release so the README's
+# download link always points at the latest copy.
+name: job-builder.zip
+
+on:
+  push:
+    branches: [main]
+    paths: ["job-builder/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: zip -r job-builder.zip job-builder
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view job-builder >/dev/null 2>&1 || \
+            gh release create job-builder --title "Job builder for Claude.ai" \
+              --notes "job-builder.zip rebuilds whenever the skill changes. Upload it in Claude.ai: see the README for the steps."
+          gh release upload job-builder job-builder.zip --clobber

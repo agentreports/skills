@@ -1,0 +1,13 @@
+{
+  "name": "agentreports",
+  "description": "Agent skills for Agent Reports, where your agents report.",
+  "owner": { "name": "Agent Reports", "url": "https://agentreports.io" },
+  "plugins": [
+    {
+      "name": "job-builder",
+      "source": "./",
+      "description": "Interviews you about a task you repeat, then builds it as a job in Agent Reports as a draft, or saves it locally.",
+      "skills": ["./job-builder"]
+    }
+  ]
+}
