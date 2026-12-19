@@ -1,0 +1,54 @@
+# Adapting a skill for Agent Reports
+
+A skill written for another setup assumes things Agent Reports does differently: how reports are delivered, who approves what, when it runs, where it keeps notes. Use this checklist when you bring a skill in (import.md) and when you review a job.
+
+**Import first, adapt second.** Bring each skill in as it is, so the draft's instructions match the original. Then file every clash as its own change for the person to approve, with `suggest_import_change` during an import (or `suggest_improvement` with the review's `work_id` during a review). Never rewrite the instructions silently.
+
+## Each change
+
+Give each change:
+
+- **`type`**, one of the change types below.
+- **`reason`**: one or two sentences on what clashes and why the change fixes it, such as "Agent Reports emails the report itself, so the AgentMail steps would send it twice."
+- **`still_says`**: what the instructions keep doing until it's approved, in a few words that follow "still say to", such as `email via AgentMail` or `log each run to ~/ops/kpi-log.md`.
+- **`changes`**: each file's path and full new content. `check` and `cant_do_yet` may come without changes.
+
+One clash per change, so the person can approve one and reject another.
+
+## Change types
+
+- `replace`: **Replace with Agent Reports.** The skill does by hand what Agent Reports does, such as sending email. Cut those steps, and say what Agent Reports does instead.
+- `move_to_template`: **Move to the report template.** The skill spells out the report's layout or an example. Build it into the template's sections and blocks during the import, then cut it from the instructions.
+- `move_to_schedule`: **Move to the schedule.** Timing rules belong in the job's schedule, not the instructions.
+- `move_to_people`: **Move to recipients and decider.** Names and addresses of who gets the report or approves belong in the job's people.
+- `move_to_reference`: **Move to reference material.** Knowledge another job could use, such as a voice guide or product facts.
+- `remove`: **Remove.** Steps that don't apply at all here, such as starting a session manager.
+- `check`: **Check this.** Something you can't settle; the person decides.
+- `cant_do_yet`: **Can't do yet.** Something Agent Reports can't do, such as running on an event. Say what it would take, and keep the step unless removing it is clearly right.
+
+## Known groups
+
+Look for each of these. Most skills hit several.
+
+- **Delivery.** Email, Slack, Discord, SMS, AgentMail, SMTP, Resend, subject lines, inboxes. Agent Reports delivers the report and its email: `replace`. Email lines go to `set_email_template`.
+- **Report shape.** Templates, examples, layout. Turn them into blocks during the import (`blocks.md`): `move_to_template`.
+- **People in the loop.** Approvals, reply commands ("reply YES to send"), draft and confirm. These become decisions in the report, which people answer in Agent Reports or by replying to the email: `replace`, with a decision block in the template.
+- **Timing.** Cron lines, weekday and time rules, skip rules ("skip holidays"). Set the schedule and `move_to_schedule`. A rule the schedule can't express, such as an event trigger or a holiday skip: `cant_do_yet`.
+- **Memory and logs.** Log files, notes files, "remember what you sent last time". Each run can read the job's past reports and the latest reports of other jobs with `list_reports`, `search_reports` and `get_report`: `replace`.
+- **Host plumbing.** Secret paths, sync scripts, session managers, machine-specific folders: `remove`, or `check` when a step may still matter.
+- **Personas and other agents.** "You are Bot", handing off to another agent, multi-agent setups: `check`.
+- **Hard-coded people.** Names and email addresses: `move_to_people`.
+- **Shared knowledge.** Facts, voice, definitions other jobs need: `move_to_reference`, stored once as shared reference material.
+- **Tools and access.** APIs, accounts and tools the skill uses. Don't change these; list them as what the agent needs, and `check` any it can't reach.
+
+## Catch-all
+
+Read the skill as a new agent would, with only Agent Reports, its tools and the job's reference material. Anything that assumes a tool, file, person or state that agent won't have is a `check`: explain why and what it would change. When unsure, flag it rather than rewrite it. Never delete what you don't understand.
+
+## Quality
+
+Also run `rubric.md` against the instructions: one clear outcome, named sources, what "done" means, and instructions and template that ask for the same output. File each miss as a change, usually `check`, or a rewrite with the type that fits.
+
+## What the person sees
+
+Each draft on the Imported jobs page shows "N changes suggested for Agent Reports". They review each inline, approve all, or keep the skill as is, which rejects them all. A rejected change is never suggested again, in runs or reviews: during a run or review, read `turned_down` in `get_job` first; otherwise `list_improvements` with status `rejected`. They can publish with changes still waiting; a warning names what the instructions still do, from your `still_says`. Approving a change to a linked skill opens a pull request, so their old setup keeps working until they switch over.

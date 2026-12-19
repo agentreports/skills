@@ -48,8 +48,12 @@ When a skill is messy, very large, or needs tools you can't reach, or they say t
 
 ## 6 · Create the drafts in one batch
 
-Create all the picks one after another, each with `create_job` and the same `import_id`, then its instructions, template, email lines (`set_email_template`) and setup, as in SKILL.md › Draft and hand back. Check each against `rubric.md`, but don't stop to show each one or ask for a round of changes; the review page is where they check them. Leave improvements and reference material at their defaults unless a skill clearly needs reference material.
+Create all the picks one after another, each with `create_job` and the same `import_id`, then its instructions, template, email lines (`set_email_template`) and setup, as in SKILL.md › Draft and hand back. Write the instructions as the skill has them; don't adapt them yet. Don't stop to show each one or ask for a round of changes; the review page is where they check them. Leave improvements and reference material at their defaults unless a skill clearly needs reference material.
 
-## 7 · Hand back
+## 7 · Adapt each draft for Agent Reports
 
-End with a short summary: each draft's name, its schedule, and what you guessed. Then the Imported jobs page link: "Review them there. Publish the ones you're happy with, or edit any first." Don't publish or run them, even when asked; publishing is theirs to do in the app.
+Go through `adapt.md` for each draft: its change types, known groups, catch-all and the rubric. File every clash with `suggest_import_change` on that draft, one clash per change, each with a type, a reason, `still_says` and the new file content. The person reviews them on the Imported jobs page, approves or rejects each, approves them all, or keeps the skill as is.
+
+## 8 · Hand back
+
+End with a short summary: each draft's name, its schedule, what you guessed, and how many changes you suggested for it. Then the Imported jobs page link: "Review them there. Publish the ones you're happy with, or edit any first." Don't publish or run them, even when asked; publishing is theirs to do in the app.
