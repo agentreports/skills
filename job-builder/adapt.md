@@ -11,7 +11,7 @@ Give each change:
 - **`type`**, one of the change types below.
 - **`reason`**: one or two sentences on what clashes and why the change fixes it, such as "Agent Reports emails the report itself, so the AgentMail steps would send it twice."
 - **`still_says`**: what the instructions keep doing until it's approved, in a few words that follow "still say to", such as `email via AgentMail` or `log each run to ~/ops/kpi-log.md`.
-- **`changes`**: each file's path and full new content. `check` and `cant_do_yet` may come without changes.
+- **`changes`**: each file's path and its `edits`, exact old-to-new replacements on the file as it is now. Each old text must appear once, so include enough around it. Pass a file's whole `content` only when it's new or short, and never shorten a file with a placeholder. `check` and `cant_do_yet` may come without changes.
 
 One clash per change, so the person can approve one and reject another.
 

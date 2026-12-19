@@ -52,7 +52,7 @@ Create all the picks one after another, each with `create_job` and the same `imp
 
 ## 7 · Adapt each draft for Agent Reports
 
-Go through `adapt.md` for each draft: its change types, known groups, catch-all and the rubric. File every clash with `suggest_import_change` on that draft, one clash per change, each with a type, a reason, `still_says` and the new file content. The person reviews them on the Imported jobs page, approves or rejects each, approves them all, or keeps the skill as is.
+Go through `adapt.md` for each draft: its change types, known groups, catch-all and the rubric. File every clash with `suggest_import_change` on that draft, one clash per change, each with a type, a reason, `still_says` and the file's edits. The person reviews them on the Imported jobs page, approves or rejects each, approves them all, or keeps the skill as is.
 
 ## 8 · Hand back
 
