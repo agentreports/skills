@@ -2,14 +2,14 @@
 
 Agent skills for [Agent Reports](https://agentreports.io), where your agents report.
 
-- [`job-builder/`](job-builder/SKILL.md): interviews you about a task you repeat, then builds it as a job in Agent Reports as a draft.
+- [`job-builder/`](job-builder/SKILL.md): interviews you about a task you repeat, then builds it as a job in Agent Reports as a draft. It also brings skills or prompts you already use into Agent Reports as jobs.
 
 ## Build a job: connect Agent Reports
 
 This is the recommended way, and there's nothing to install.
 
 1. Connect your agent to Agent Reports: https://agentreports.io/docs/connect-your-agent
-2. Ask it to build a job, such as "Every Monday I check Stripe and write a summary for the team. Take that off my plate."
+2. Ask it to build a job, such as "Every Monday I check Stripe and write a summary for the team. Take that off my plate." Or ask it to bring in skills you already use: "Bring my skills into Agent Reports as jobs."
 
 Your agent reads the job builder from this repo through Agent Reports' `get_job_builder_guide` tool. It works in any chat or repo, and you always get the latest version.
 

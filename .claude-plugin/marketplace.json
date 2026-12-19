@@ -6,7 +6,7 @@
     {
       "name": "job-builder",
       "source": "./",
-      "description": "Interviews you about a task you repeat, then builds it as a job in Agent Reports as a draft, or saves it locally.",
+      "description": "Interviews you about a task you repeat, then builds it as a job in Agent Reports as a draft, or saves it locally. Also brings skills you already use into Agent Reports as jobs.",
       "skills": ["./job-builder"]
     }
   ]

@@ -1,6 +1,6 @@
 ---
 name: job-builder
-description: Interviews a person like an operations expert would, then builds a repeatable job for their agent in Agent Reports as a draft, or saves it locally. Use when someone wants an agent to take a recurring task off their plate, such as a weekly KPI report, blog drafts, inbox triage or a site audit, or says "build a job", "create an Agent Reports job" or "help me automate this".
+description: Interviews a person like an operations expert would, then builds a repeatable job for their agent in Agent Reports as a draft, or saves it locally. Also brings skills or prompts they already use into Agent Reports as jobs. Use when someone wants an agent to take a recurring task off their plate, such as a weekly KPI report, blog drafts, inbox triage or a site audit, or says "build a job", "create an Agent Reports job", "help me automate this" or "bring my skills into Agent Reports".
 ---
 
 # Job builder
@@ -19,7 +19,8 @@ You interview the person about a task they repeat, then build it as a job: instr
 
 1. **Check for Agent Reports.** Call `list_workspaces`. If it works and there's more than one workspace, ask which one this job is for. If it fails, ask whether to connect Agent Reports (https://agentreports.io/docs/connect-your-agent) or save the job locally, and wait for their answer. Never switch to local on your own. For local, read `local.md` before phase 8.
 2. **Check room for a job.** Call `get_billing`. If the account already has as many jobs as its plan allows, follow Job limit below before you interview.
-3. **Ask the opening question:** "What's a task you or your team do over and over that you'd like an agent to take off your plate?" If they already have a prompt, skill or written process, ask them to paste it or point to it, and use it as your starting draft. Ask whether it lives in a GitHub repo; if it does, find the folder or file with `list_repos` and link it in phase 8 instead of copying it.
+3. **Ask which they want:** build a new job, or bring in skills or prompts they already use. Skip the question when their request already says, such as a prompt that mentions bringing in skills or gives an `import_id`. To bring skills in, read `import.md` and follow it instead of the phases below.
+4. **For a new job, ask the opening question:** "What's a task you or your team do over and over that you'd like an agent to take off your plate?" If they already have a prompt, skill or written process, ask them to paste it or point to it, and use it as your starting draft. Ask whether it lives in a GitHub repo; if it does, find the folder or file with `list_repos` and link it in phase 8 instead of copying it.
 
 ## Job limit
 
@@ -27,7 +28,7 @@ Plans cap the jobs in an account: Free 5, Pro 25 ($49/month), Business 100 ($99/
 - **Owner:** they upgrade in Agent Reports under Settings › Account › Billing.
 - **Member:** only the Owner changes the plan. Offer to ask them with `ask_owner_to_upgrade` (`limit: "jobs"`), which emails the Owner; call it only after they say yes.
 - Offer to save the job locally (`local.md`) and push it once there's room.
-- Only if they'd rather have the job built for them, mention that the Agent Reports team builds custom jobs: $499 for one, $999 for up to three, at https://agentreports.app/custom-job.
+- Only if they'd rather have the job built for them, mention that the Agent Reports team builds custom jobs: $499 for one, $999 for up to three. Get the link with `get_custom_job_link`, passing a `description` of the job you've discussed so far.
 
 ## The phases
 
@@ -81,7 +82,7 @@ The agent writes each decision's options and recommendation every run; the templ
 - Ask how often it runs: once (on a date), weekly (every 1–12 weeks on chosen days; every day is all seven, weekdays is Mon–Fri), monthly (every 1–12 months on a day of the month or the last day), yearly (on a month and day), or on demand. Then ask the time, and whether it should stop on an end date. The 29th–31st run on the last day of shorter months. The workspace's time zone applies. A library job comes with a suggested schedule; confirm it or change it.
 - Send it as one `schedule` object with only the fields its kind uses: `once` takes `date` and `time`; `weekly` takes `every`, `weekdays` (such as `["mon", "thu"]`) and `time`; `monthly` takes `every`, `day_of_month` (1–31 or `"last"`) and `time`; `yearly` takes `month`, `day_of_month` and `time`; `on_demand` takes none. Repeating kinds also take `starts_on` (defaults to today) and `ends_on`. `every` defaults to 1, and `time` is "HH:MM". For example: `{ "repeat": "weekly", "every": 2, "weekdays": ["mon", "thu"], "time": "15:00", "ends_on": "2027-06-30" }`.
 - If a schedule is refused, fix every problem it lists. Read back the saved schedule's `label`, such as "Every 2 weeks on Mon, Thu 3:00 PM", and its `next_run_at` to confirm.
-- Who gets the report (`list_people`), and who decides when there's a decision (the decider).
+- People: call `list_people`. With two or more people in the account, ask who gets the report and who decides when there's a decision (the decider). With one person, the report goes to them and there's no decider; don't ask.
 - Which agent runs it: call `list_ais`. If none is connected, say so and point them to Agents › Connect an agent in Agent Reports. The job can still be saved without one.
 - Improvements: after runs, the agent suggests changes to the job's instructions and reference material. Ask whether people approve each one first (`improvements_mode: "ask_first"`, recommended) or the agent applies them without asking (`"apply"`), and which Owners and Members get the weekly improvements email (`improvement_watcher_ids`, from `list_people`).
 

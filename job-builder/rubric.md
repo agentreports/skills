@@ -12,4 +12,4 @@ Check the draft against every line before you hand it back. Fix what fails, then
 - [ ] **The report scans in a minute:** a summary first, at most four or five sections.
 - [ ] **It says what to do when there's nothing to report,** such as "No changes this week", instead of filler.
 - [ ] **It says what to do when a source fails:** name it and fill in the rest.
-- [ ] **It has a schedule, a recipient and a decider.** The instructions don't repeat the schedule.
+- [ ] **It has a schedule and a recipient,** and a decider when the account has two or more people. The instructions don't repeat the schedule.
