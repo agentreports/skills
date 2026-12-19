@@ -19,15 +19,15 @@ Look where you can actually reach, then say in one line where you looked and ask
 
 Show one numbered list of everything you found. For each, give its name, one line on what it does, and whether it looks like a **recurring job** (something that runs on a schedule and reports, such as a weekly SEO check) or **just a tool** (something used inside other work, such as a formatting helper). Put the recurring ones first. Ask them to pick several at once, by number.
 
-Skip this job builder skill and Agent Reports' own skills; they aren't jobs.
+Skip this job builder skill and Agent Reports' own skills; they aren't jobs. When a tool holds knowledge jobs need, such as a tone-of-voice guide, offer to bring it in as reference material instead (SKILL.md › Reference material).
 
 ## 4 · Check their plan
 
 Call `get_billing` before you create anything. Drafts in an import don't count toward the plan, but each one counts once published, so compare the picks with the room left (`limits.jobs` minus `usage.jobs`; an `unlimited` account has no cap). When the picks don't all fit, tell them how many fit and offer:
 
 - **Bring in only what fits** now, and the rest later.
-- **Upgrade.** An Owner upgrades at https://agentreports.app/billing/plans. A Member can't change the plan; offer to ask the Owner with `ask_owner_to_upgrade` (`limit: "jobs"`), and call it only after they say yes.
-- **A custom job:** the Agent Reports team builds the jobs with them. Call `get_custom_job_link` with a `description` that lists the picked skills and what each is for, and share the link. Only the Owner can buy one.
+- **Upgrade.** An Owner upgrades at the `billing_url` from `get_billing`. A Member can't change the plan; offer to ask the Owner with `ask_owner_to_upgrade` (`limit: "jobs"`), and call it only after they say yes.
+- **A custom job:** the Agent Reports team builds the jobs with them. Call `get_custom_job_link` with a `description` that lists the picked skills and what each is for, and the `size` that covers them, and share the link. Only the Owner can buy one.
 
 You can still create drafts beyond the room left; the review page marks them "Won't fit".
 
@@ -37,18 +37,18 @@ For each pick, read the whole skill first, then work out:
 
 - **Title** and a one-line description.
 - **Instructions.** When the skill lives in a GitHub repo, `link_repo` the job to its folder so it stays in sync. Otherwise write its files with `write_file`, naming the core file `INSTRUCTIONS.md` as in SKILL.md › Writing the instructions, plus any files it references.
-- **Schedule,** from what the skill says or implies ("weekly", "every Monday", "after each release"). See SKILL.md › Timing and people for the `schedule` object.
-- **Agent:** call `list_ais` once. With one agent, use it. With several, ask once which runs these jobs.
+- **Schedule,** from what the skill says or implies, such as "every Monday". Jobs run on a schedule, not on events, so for a skill started by an event ("when a new client signs") pick a schedule that checks for new events often enough, such as weekdays at 9:00, or `on_demand` when it only runs when asked. See SKILL.md › Timing and people for the `schedule` object.
+- **Agent:** call `list_ais` once. With one agent, use it. With several, ask once which runs these jobs. With none, leave it out; the review page asks them to connect one before publishing.
 - **People:** call `list_people` once. With one person in the account, the report goes to them and there's no decider; don't ask. With two or more, ask who gets each report and who decides.
-- **Report template:** what the skill produces maps to sections and blocks. Start from `list_starter_templates` when one fits, and see `blocks.md`.
+- **Report template:** what the skill produces maps to sections and blocks. Start from `list_starter_templates` when one fits, and see `blocks.md`. A template you designed from the skill's output, rather than one it spells out, counts as guessed.
 
-Ask one short question only for what the skill doesn't tell you, such as "How often should the SEO audit run?" When you infer something instead of hearing it from them, record it in `guessed` on `create_job` or `update_job_setup`: `instructions`, `agent`, `schedule`, `recipients`, `decider` or `report_template`. The review page flags those in amber so they check them. A choice with only one option, such as the account's only agent or only person, isn't a guess.
+When the skill states or clearly implies an answer, use it. When it implies one only loosely, make the pick yourself and flag it. When it gives no hint at all, ask one short question, such as "How often should the SEO audit run?" Flag what you inferred in `guessed` on `create_job` or `update_job_setup`: `instructions`, `agent`, `schedule`, `recipients`, `decider` or `report_template`. The review page flags those in amber so they check them. A choice with only one option, such as the account's only agent or only person, isn't a guess.
 
 When a skill is messy, very large, or needs tools you can't reach, or they say they have no time, offer a custom job for it with `get_custom_job_link` instead of guessing.
 
 ## 6 · Create the drafts in one batch
 
-Create all the picks one after another, each with `create_job` and the same `import_id`, then its instructions, template, email lines (`set_email_template`) and setup, as in SKILL.md › Draft and hand back. Don't stop to show each one.
+Create all the picks one after another, each with `create_job` and the same `import_id`, then its instructions, template, email lines (`set_email_template`) and setup, as in SKILL.md › Draft and hand back. Check each against `rubric.md`, but don't stop to show each one or ask for a round of changes; the review page is where they check them. Leave improvements and reference material at their defaults unless a skill clearly needs reference material.
 
 ## 7 · Hand back
 
