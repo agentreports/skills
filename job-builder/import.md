@@ -36,7 +36,7 @@ You can still create drafts beyond the room left; the review page marks them "Wo
 For each pick, read the whole skill first, then work out:
 
 - **Title** and a one-line description.
-- **Instructions.** When the skill lives in a GitHub repo, `link_repo` the job to its folder so it stays in sync. Otherwise write its files with `write_file`, naming the core file `INSTRUCTIONS.md` as in SKILL.md › Writing the instructions, plus any files it references.
+- **Instructions.** When the skill lives in a GitHub repo, `link_repo` the job to its folder so it stays in sync. Otherwise write its files with `write_file`, naming the core file `INSTRUCTIONS.md` as in SKILL.md › Writing the instructions. Copy every other file in the skill's folder too, such as `templates/` and `examples/`, however long: the instructions read them at run time, so a job without them runs wrong.
 - **Schedule,** from what the skill says or implies, such as "every Monday". Jobs run on a schedule, not on events, so for a skill started by an event ("when a new client signs") pick a schedule that checks for new events often enough, such as weekdays at 9:00, or `on_demand` when it only runs when asked. See SKILL.md › Timing and people for the `schedule` object.
 - **Agent:** call `list_ais` once. With one agent, use it. With several, ask once which runs these jobs. With none, leave it out; the review page asks them to connect one before publishing.
 - **People:** call `list_people` once. With one person in the account, the report goes to them and there's no decider; don't ask. With two or more, ask who gets each report and who decides.
