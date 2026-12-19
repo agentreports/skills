@@ -6,7 +6,7 @@ Keep it fast: they already wrote the process once. Infer everything you can from
 
 ## 1 · Start the import
 
-If the prompt they pasted gives an `import_id`, use it. Otherwise call `start_import` with the workspace. Either way, keep the `import_id` for every `create_job` below, and keep the Imported jobs page link (`url` from `start_import`, or `https://agentreports.app/w/<workspace_id>/imports/<import_id>`).
+If the prompt they pasted gives an `import_id`, use it and the review link it ends with. Otherwise call `start_import` with the workspace, which returns both (`import_id` and `url`). Keep the `import_id` for every `create_job` below, and the link for the end.
 
 ## 2 · Find their skills
 
@@ -42,7 +42,7 @@ For each pick, read the whole skill first, then work out:
 - **People:** call `list_people` once. With one person in the account, the report goes to them and there's no decider; don't ask. With two or more, ask who gets each report and who decides.
 - **Report template:** what the skill produces maps to sections and blocks. Start from `list_starter_templates` when one fits, and see `blocks.md`.
 
-Ask one short question only for what the skill doesn't tell you, such as "How often should the SEO audit run?" When you infer instead of hearing it from them, record it in `guessed` on `create_job` or `update_job_setup`: `instructions`, `agent`, `schedule`, `recipients`, `decider` or `report_template`. The review page flags those in amber so they check them.
+Ask one short question only for what the skill doesn't tell you, such as "How often should the SEO audit run?" When you infer something instead of hearing it from them, record it in `guessed` on `create_job` or `update_job_setup`: `instructions`, `agent`, `schedule`, `recipients`, `decider` or `report_template`. The review page flags those in amber so they check them. A choice with only one option, such as the account's only agent or only person, isn't a guess.
 
 When a skill is messy, very large, or needs tools you can't reach, or they say they have no time, offer a custom job for it with `get_custom_job_link` instead of guessing.
 
