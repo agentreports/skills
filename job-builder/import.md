@@ -26,7 +26,7 @@ Skip this job builder skill and Agent Reports' own skills; they aren't jobs. Whe
 Call `get_billing` before you create anything. Drafts in an import don't count toward the plan, but each one counts once published, so compare the picks with the room left (`limits.jobs` minus `usage.jobs`; an `unlimited` account has no cap). When the picks don't all fit, tell them how many fit and offer:
 
 - **Bring in only what fits** now, and the rest later.
-- **Upgrade.** An Owner upgrades at the `billing_url` from `get_billing`. A Member can't change the plan; offer to ask the Owner with `ask_owner_to_upgrade` (`limit: "jobs"`), and call it only after they say yes.
+- **Upgrade.** An Owner upgrades at the `billing_url` from `get_billing`. An Editor can't change the plan; offer to ask the Owner with `ask_owner_to_upgrade` (`limit: "jobs"`), and call it only after they say yes.
 - **A custom job:** the Agent Reports team builds the jobs with them. Call `get_custom_job_link` with a `description` that lists the picked skills and what each is for, and the `size` that covers them, and share the link. Only the Owner can buy one.
 
 You can still create drafts beyond the room left; the review page marks them "Won't fit".
@@ -39,7 +39,8 @@ For each pick, read the whole skill first, then work out:
 - **Instructions.** When the skill lives in a GitHub repo, `link_repo` the job to its folder so it stays in sync. Otherwise write its files with `write_file`, naming the core file `INSTRUCTIONS.md` as in SKILL.md › Writing the instructions. Copy every other file in the skill's folder too, such as `templates/` and `examples/`, however long: the instructions read them at run time, so a job without them runs wrong.
 - **Schedule,** from what the skill says or implies, such as "every Monday". Jobs run on a schedule, not on events, so for a skill started by an event ("when a new client signs") pick a schedule that checks for new events often enough, such as weekdays at 9:00, or `on_demand` when it only runs when asked. See SKILL.md › Timing and people for the `schedule` object.
 - **Agent:** call `list_ais` once. With one agent, use it. With several, ask once which runs these jobs. With none, leave it out; the review page asks them to connect one before publishing.
-- **People:** call `list_people` once. With one person in the account, the report goes to them and there's no decider; don't ask. With two or more, ask who gets each report and who decides.
+- **Where it runs:** with more than one workspace, ask once which workspaces these jobs run in, and pass `runs_in` to `create_job`. Ask about a single pick only when the skill clearly belongs to one product or client.
+- **People:** call `list_people` once. With one person in the account, the report goes to them and there's no decider; don't ask. With two or more, ask who gets each report and who decides, in each workspace it runs in.
 - **Report template:** what the skill produces maps to sections and blocks. Start from `list_starter_templates` when one fits, and see `blocks.md`. A template you designed from the skill's output, rather than one it spells out, counts as guessed.
 
 When the skill states or clearly implies an answer, use it. When it implies one only loosely, make the pick yourself and flag it. When it gives no hint at all, ask one short question, such as "How often should the SEO audit run?" Flag what you inferred in `guessed` on `create_job` or `update_job_setup`: `instructions`, `agent`, `schedule`, `recipients`, `decider` or `report_template`. The review page flags those in amber so they check them. A choice with only one option, such as the account's only agent or only person, isn't a guess.
