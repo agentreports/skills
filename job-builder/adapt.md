@@ -11,9 +11,9 @@ Give each change:
 - **`type`**, one of the change types below.
 - **`reason`**: one or two sentences on what clashes and why the change fixes it, such as "Agent Reports emails the report itself, so the AgentMail steps would send it twice."
 - **`still_says`**: what the instructions keep doing until it's approved, in a few words that follow "still say to", such as `email via AgentMail` or `log each run to ~/ops/kpi-log.md`.
-- **`changes`**: each file's path and its `edits`, exact old-to-new replacements on the file as it is now. Each old text must appear once, so include enough around it. Pass a file's whole `content` only when it's new or short, and never shorten a file with a placeholder. `check` and `cant_do_yet` may come without changes.
+- **`changes`**: each file's path and its `edits`, exact old-to-new replacements on the file as it is now. Each old text must appear once, so include enough around it. Pass a file's whole `content` only when it's new or short, and never shorten a file with a placeholder. Give a `check` the edit that removes the line it asks about, so the person can choose Keep it or Remove it. Only `cant_do_yet`, or a `check` with no line to remove, comes without changes.
 
-One clash per change, so the person can approve one and reject another.
+One clash per change, and each must stand on its own: the person accepts or skips each one separately.
 
 ## Change types
 
@@ -21,9 +21,9 @@ One clash per change, so the person can approve one and reject another.
 - `move_to_template`: **Move to the report template.** The skill spells out the report's layout or an example. Build it into the template's sections and blocks during the import, then cut it from the instructions.
 - `move_to_schedule`: **Move to the schedule.** Timing rules belong in the job's schedule, not the instructions.
 - `move_to_people`: **Move to recipients and decider.** Names and addresses of who gets the report or approves belong in the job's people.
-- `move_to_reference`: **Move to reference material.** Knowledge another job could use, such as a voice guide or product facts.
+- `move_to_knowledge`: **Move to knowledge.** Knowledge another job could use, such as a voice guide or product facts.
 - `remove`: **Remove.** Steps that don't apply at all here, such as starting a session manager.
-- `check`: **Check this.** Something you can't settle; the person decides.
+- `check`: **Check this.** Something you can't settle; the person keeps the line or removes it.
 - `cant_do_yet`: **Can't do yet.** Something Agent Reports can't do, such as running on an event. Say what it would take, and keep the step unless removing it is clearly right.
 
 ## Known groups
@@ -38,12 +38,12 @@ Look for each of these. Most skills hit several.
 - **Host plumbing.** Secret paths, sync scripts, session managers, machine-specific folders: `remove`, or `check` when a step may still matter.
 - **Personas and other agents.** "You are Bot", handing off to another agent, multi-agent setups: `check`.
 - **Hard-coded people.** Names and email addresses: `move_to_people`.
-- **Shared knowledge.** Facts, voice, definitions other jobs need: `move_to_reference`, stored once as shared reference material.
+- **Shared knowledge.** Facts, voice, definitions other jobs need: `move_to_knowledge`, stored once as shared knowledge.
 - **Tools and access.** APIs, accounts and tools the skill uses. Don't change these; list them as what the agent needs, and `check` any it can't reach.
 
 ## Catch-all
 
-Read the skill as a new agent would, with only Agent Reports, its tools and the job's reference material. Anything that assumes a tool, file, person or state that agent won't have is a `check`: explain why and what it would change. When unsure, flag it rather than rewrite it. Never delete what you don't understand.
+Read the skill as a new agent would, with only Agent Reports, its tools and the job's knowledge. Anything that assumes a tool, file, person or state that agent won't have is a `check`: explain why and what it would change. When unsure, flag it rather than rewrite it. Never delete what you don't understand.
 
 ## Quality
 
@@ -51,4 +51,8 @@ Also run `rubric.md` against the instructions: one clear outcome, named sources,
 
 ## What the person sees
 
-Each draft on the Imported jobs page shows "N changes suggested for Agent Reports". They review each inline, approve all, or keep the skill as is, which rejects them all. A rejected change is never suggested again, in runs or reviews: during a run or review, read `turned_down` in `get_job` first; otherwise `list_improvements` with status `rejected`. They can publish with changes still waiting; a warning names what the instructions still do, from your `still_says`. Approving a change to a linked skill opens a pull request, so their old setup keeps working until they switch over.
+An import's changes are a step in the draft's setup, Suggested changes. They accept or skip each one, or accept them all, and nothing is saved until they continue. A skipped change is never suggested again, in runs or reviews: during a run or review, read `turned_down` in `get_job` first; otherwise `list_improvements` with status `rejected`.
+
+For a skill kept in GitHub, everything they accept goes into one pull request. The job uses the current instructions until it's merged, and merging changes the skill everywhere else they use it. They can copy the skill into Agent Reports at that step instead, which leaves the repo alone.
+
+When they settle the changes with you in the chat, call `settle_import_changes` once, with the ids they accepted.

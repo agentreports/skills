@@ -15,4 +15,4 @@ Handles what comes in and routes or answers it: a support inbox, leads, applicat
 3. **Needs you:** a repeating `decision` block, one decision per reply or call waiting for a yes.
 4. **Patterns:** `notes` on anything recurring.
 
-Reply templates and routing rules belong in reference material.
+Reply templates and routing rules belong in knowledge.

@@ -15,4 +15,4 @@ Produces something for the person to review or publish: blog drafts, social post
 3. **Needs you:** a repeating `decision` block, one decision per piece waiting for a yes. Never let a publish go ahead on its own.
 4. **Ideas for next time:** `notes`, optional.
 
-Voice and style guides belong in reference material, not the instructions.
+Voice and style guides belong in knowledge, not the instructions.

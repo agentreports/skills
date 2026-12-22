@@ -14,4 +14,4 @@ Finds and summarizes what's out there: competitor watch, market scans, new paper
 2. **Findings:** `notes` on each finding, with `links_and_files` for the sources.
 3. **Needs you:** `decision` blocks when a finding calls for action.
 
-Lists of competitors and trusted sources belong in reference material so other jobs can use them.
+Lists of competitors and trusted sources belong in knowledge so other jobs can use them.

@@ -2,7 +2,7 @@
 
 Use this when Agent Reports isn't connected and the person chose to save the job as files.
 
-While interviewing, skip the steps that need the account (`get_billing`, `search_library`, `list_starter_templates`, `list_people`, `list_ais`, `list_reference_material` and `list_repos`), and ask for people's emails instead.
+While interviewing, skip the steps that need the account (`get_billing`, `search_library`, `list_starter_templates`, `list_people`, `list_ais`, `list_knowledge` and `list_repos`), and ask for people's emails instead.
 
 Ask where to save it, then write one folder named after the job. Keep it self-contained, so it can be moved and pushed later without rework:
 
@@ -10,7 +10,7 @@ Ask where to save it, then write one folder named after the job. Keep it self-co
 weekly-kpi-report/
   INSTRUCTIONS.md       the instructions, written as in SKILL.md › Writing the instructions
   style-guide.md        any other instruction file the instructions read along the way
-  reference/            one Markdown file per reference item, starting with its name and a "When to read it:" line
+  knowledge/            one Markdown file per knowledge item, starting with its name and a "When to read it:" line
   report-template.json  the report layout, in the shape update_template takes (see blocks.md)
   job.json              the title, description, schedule and people
 ```
@@ -27,9 +27,9 @@ When the person connects Agent Reports and asks you to push it:
 
 1. Read the whole folder first.
 2. `list_workspaces`, and ask which workspace if there are several.
-3. `create_job` with the title, description, schedule and `improvements_mode` from `job.json`. Ask whether the schedule should start later than today or stop on an end date, and add `starts_on` or `ends_on` if so. If it fails at the job limit, follow SKILL.md › Job limit.
+3. `create_job` with the title, description, schedule and `improvements_mode` from `job.json`. Ask whether the schedule should start later than today or stop on an end date, and add `starts_on` or `ends_on` if so.
 4. `write_file` for `INSTRUCTIONS.md` and any other instruction files. They go live when the person publishes the job.
-5. `list_reference_material`; reuse matching items with `attach_reference_item`, and add the rest from `reference/` with `create_reference_item`.
+5. `list_knowledge`; reuse matching items with `attach_knowledge_item`, and add the rest from `knowledge/` with `create_knowledge_item`.
 6. `update_template` with `report-template.json`. It saves the draft template only. Then `set_email_template` for its email lines.
 7. `list_people` to match the emails in `job.json`, then `update_job_setup` for `recipient_ids`, `decider_id` and `improvement_watcher_ids`. If someone isn't in the workspace, say who and leave them out.
 8. Give them the job's link: "Review it in Agent Reports and press Publish." The job stays a draft. Don't publish or run it, even when asked.
