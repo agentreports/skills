@@ -17,7 +17,7 @@ weekly-kpi-report/
 
 `report-template.json` holds the whole template: the title pattern, `header` and `needs_you`, the email subject, preheader and `email_instructions`, then the sections in order with their blocks.
 
-`job.json` holds the `title` and `description`; a suggested `schedule`, the object `create_job` takes without `starts_on` and `ends_on` (see SKILL.md › Timing and people), such as `{ "repeat": "weekly", "every": 1, "weekdays": ["mon", "thu"], "time": "08:00" }`; `improvements_mode` (`ask_first` or `apply`); and `recipients`, `decider` and `improvement_watchers` by email, since there's no account to look people up in yet.
+`job.json` holds the `title` and `description`; a suggested `schedule`, the object `create_job` takes without `time_zone`, `starts_on` and `ends_on` (see SKILL.md › Timing and people), such as `{ "repeat": "weekly", "every": 1, "weekdays": ["mon", "thu"], "time": "08:00" }`; `improvements_mode` (`ask_first` or `apply`); and `recipients`, `decider` and `improvement_watchers` by email, since there's no account to look people up in yet.
 
 End with: "This job is saved in [folder]. To run it on a schedule and get reports, connect Agent Reports (https://agentreports.io/docs/connect-your-agent) and ask me to push this job."
 
