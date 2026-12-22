@@ -84,7 +84,7 @@ The agent writes each decision's options and recommendation every run; the templ
 - If a schedule is refused, fix every problem it lists. Read back the saved schedule's `label`, such as "Every 2 weeks on Mon, Thu 3:00 PM", and its `next_run_at` to confirm.
 - When the job runs in several workspaces, each has its own schedule and people. Ask about the default workspace first, then ask once whether the others should be the same or differ. Don't go through them one by one unless the person wants them different.
 - People: call `list_people`. With two or more people in the account, ask who gets the report and who decides when there's a decision (the decider). With one person, the report goes to them and there's no decider; don't ask. In several workspaces, recipients and the decider come from the people who can open each one (`list_people` with that `workspace_id`). Only Owners, Editors and Members can decide; Viewers only read.
-- Which agent runs it: call `list_ais`. If none is connected, say so and point them to Agents › Connect an agent in Agent Reports. The job can still be saved without one.
+- Which agent runs it: call `list_agents`. If none is connected, say so and point them to Agents › Connect an agent in Agent Reports. The job can still be saved without one.
 - Improvements: after runs, the agent suggests changes to the job's instructions and knowledge. Ask whether people approve each one first (`improvements_mode: "ask_first"`, recommended) or the agent applies them without asking (`"apply"`), and which Owners and Editors get the weekly improvements email (`improvement_watcher_ids`, from `list_people`).
 
 ### 7 · Knowledge
@@ -97,7 +97,7 @@ The agent writes each decision's options and recommendation every run; the templ
 2. Ask for one round of changes.
 3. Check the draft against `rubric.md` and fix what fails.
 4. **In Agent Reports:**
-   - `create_job` with the title, area, schedule, `runs_in` (only when they picked more than one workspace), `recipient_ids`, `decider_id`, `ai_id`, `improvements_mode` and `improvement_watcher_ids`. Schedule, recipients and decider are for `workspace_id`. Each other workspace starts with the default's schedule and only this person as recipient: give them the same people with `copy_workspace_settings`, which lists anyone left out because they can't open a workspace, and set what differs with `update_job_setup` and that `workspace_id`.
+   - `create_job` with the title, area, schedule, `runs_in` (only when they picked more than one workspace), `recipient_ids`, `decider_id`, `agent_id`, `improvements_mode` and `improvement_watcher_ids`. Schedule, recipients and decider are for `workspace_id`. Each other workspace starts with the default's schedule and only this person as recipient: give them the same people with `copy_workspace_settings`, which lists anyone left out because they can't open a workspace, and set what differs with `update_job_setup` and that `workspace_id`.
    - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way. If the instructions live in a repo, `link_repo` the job to that skill's folder or file instead, never the whole repo.
    - `create_knowledge_item` or `attach_knowledge_item` for knowledge. For material in a repo, create the item, then `link_repo` it with its `item_id`.
    - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the header, Needs you, sections and blocks.

@@ -2,7 +2,7 @@
 
 Use this when Agent Reports isn't connected and the person chose to save the job as files.
 
-While interviewing, skip the steps that need the account (`get_billing`, `search_library`, `list_starter_templates`, `list_people`, `list_ais`, `list_knowledge` and `list_repos`), and ask for people's emails instead.
+While interviewing, skip the steps that need the account (`get_billing`, `search_library`, `list_starter_templates`, `list_people`, `list_agents`, `list_knowledge` and `list_repos`), and ask for people's emails instead.
 
 Ask where to save it, then write one folder named after the job. Keep it self-contained, so it can be moved and pushed later without rework:
 
