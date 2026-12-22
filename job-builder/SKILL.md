@@ -71,7 +71,7 @@ The agent writes each decision's options and recommendation every run; the templ
 ### 5 · The report
 - Call `list_starter_templates`. If one fits, propose it and adjust rather than starting blank.
 - Ask: "When this report lands, what do you want to see first?" Order the sections that way.
-- Set the opening: whether the report title is fixed or written by the agent, what the Overview says, and where Needs you and its status line show (see `blocks.md` › The report's opening).
+- Set the opening: whether the report title is fixed or written by the agent, what the Overview says, and where Needs you and the status show (see `blocks.md` › The report's opening).
 - Set the email's subject and preheader, with an `{{ai_writes}}` part where a fixed line won't do (see `blocks.md` › The report email).
 - Map each part to a block with `blocks.md`.
 - Decide which titles and descriptions the agent writes each run, such as a section titled from that week's data ("Revenue up 4%"). Keep stable labels, such as "Needs you", fixed. Give each part the agent writes instructions.
@@ -82,9 +82,10 @@ The agent writes each decision's options and recommendation every run; the templ
 - Ask how often it runs: once (on a date), weekly (every 1–12 weeks on chosen days; every day is all seven, weekdays is Mon–Fri), monthly (every 1–12 months on a day of the month, the last day, or the first, second, third, fourth or last of a weekday, such as the first Monday; every 3 months covers quarterly), yearly (on a month and day), or on demand. Then ask the time, and whether it should stop on an end date. The 29th–31st run on the last day of shorter months. The time is in the workspace's own time zone unless the schedule sets a `time_zone`, such as `"Europe/London"`. A library job comes with a suggested schedule; confirm it or change it.
 - Send it as one `schedule` object with only the fields its kind uses: `once` takes `date` and `time`; `weekly` takes `every`, `weekdays` (such as `["mon", "thu"]`) and `time`; `monthly` takes `every`, either `day_of_month` (1–31 or `"last"`) or `week_of_month` (`first`, `second`, `third`, `fourth` or `last`) with `weekday` (such as `"mon"`), and `time`; `yearly` takes `month`, `day_of_month` and `time`; `on_demand` takes none. All but `on_demand` can take `time_zone`. Repeating kinds also take `starts_on` (defaults to today) and `ends_on`. `every` defaults to 1, and `time` is "HH:MM". For example: `{ "repeat": "weekly", "every": 2, "weekdays": ["mon", "thu"], "time": "15:00", "ends_on": "2027-06-30" }`.
 - If a schedule is refused, fix every problem it lists. Read back the saved schedule's `label`, such as "Every 2 weeks on Mon, Thu 3:00 PM", and its `next_run_at` to confirm.
-- When the job runs in several workspaces, each has its own schedule and people. Ask about the default workspace first, then ask once whether the others should be the same or differ. Don't go through them one by one unless the person wants them different.
+- When the job runs in several workspaces, each has its own schedule, agent, people and emails. Ask about the default workspace first, then ask once whether the others should be the same or differ. Don't go through them one by one unless the person wants them different.
 - People: call `list_people`. With two or more people in the account, ask who gets the report and who decides when there's a decision (the decider). With one person, the report goes to them and there's no decider; don't ask. In several workspaces, recipients and the decider come from the people who can open each one (`list_people` with that `workspace_id`). Only Owners, Editors and Members can decide; Viewers only read.
 - Which agent runs it: call `list_agents`. If none is connected, say so and point them to Agents › Connect an agent in Agent Reports. The job can still be saved without one.
+- Emails: everyone who gets the report starts with every email about it: the new report, teammates' replies, when it's finished, when a run is late, and when the job needs attention. Don't ask about these. When someone wants fewer, turn those off with `notifications`. Emails come from the job's name unless they want another `from_name`, such as the client's name in that client's workspace.
 - Improvements: after runs, the agent suggests changes to the job's instructions and knowledge. Ask whether people approve each one first (`improvements_mode: "ask_first"`, recommended) or the agent applies them without asking (`"apply"`), and which Owners and Editors get the weekly improvements email (`improvement_watcher_ids`, from `list_people`).
 
 ### 7 · Knowledge
@@ -97,14 +98,22 @@ The agent writes each decision's options and recommendation every run; the templ
 2. Ask for one round of changes.
 3. Check the draft against `rubric.md` and fix what fails.
 4. **In Agent Reports:**
-   - `create_job` with the title, area, schedule, `runs_in` (only when they picked more than one workspace), `recipient_ids`, `decider_id`, `agent_id`, `improvements_mode` and `improvement_watcher_ids`. Schedule, recipients and decider are for `workspace_id`. Each other workspace starts with the default's schedule and only this person as recipient: give them the same people with `copy_workspace_settings`, which lists anyone left out because they can't open a workspace, and set what differs with `update_job_setup` and that `workspace_id`.
-   - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way. If the instructions live in a repo, `link_repo` the job to that skill's folder or file instead, never the whole repo.
+   - `create_job` with the title, area, schedule, `runs_in` (only when they picked more than one workspace), `recipient_ids`, `decider_id`, `agent_id`, `improvements_mode` and `improvement_watcher_ids`, plus `from_name` and `notifications` when they differ from the defaults. All of these but the title, area, `runs_in` and `improvements_mode` are for `workspace_id` only.
+   - In several workspaces, each other one starts with the schedule, agent and From name you passed to `create_job`, and only this person as recipient. Give them the same people with `copy_workspace_settings` (`people`), which lists anyone left out because they can't open a workspace. Set what differs with `update_job_setup` and that `workspace_id`. An agent, schedule or From name you set after `create_job`, or on a library job, reaches only the `workspace_id` you pass, so copy it to the others too (`schedule`, `agent`, or `notifications` for the From name).
+   - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way. If the instructions live in a repo, `link_repo` the job to that skill's folder or file instead, never the whole repo. A job that already has files, such as a library job, keeps running from those unless you pass `use: true`.
    - `create_knowledge_item` or `attach_knowledge_item` for knowledge. For material in a repo, create the item, then `link_repo` it with its `item_id`.
    - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the header, Needs you, sections and blocks.
-   - `set_email_template` for the From name, subject and preheader, with `subject_instructions` or `preheader_instructions` for any `{{ai_writes}}` part.
+   - `set_email_template` for the subject and preheader, which every workspace shares, with `subject_instructions` or `preheader_instructions` for any `{{ai_writes}}` part.
    - `update_job_setup` for anything you set later.
    - End with the job's link: "Review it in Agent Reports and press Publish." Don't publish or run it, even when asked; publishing is theirs to do in the app.
 5. **Saved locally:** follow `local.md`.
+
+## Files in Agent Reports or GitHub
+
+A job's instructions, or a knowledge item, can have files kept in Agent Reports and a linked GitHub folder at the same time. Runs read only one of them, and `list_files` shows which as `source`.
+- **Switch between them** with `choose_files_source`, only when the person asks. Neither copy is deleted.
+- **Edit the ones runs read.** When that's GitHub, the change belongs in the repo. To move to editing in Agent Reports, `copy_files_from_repo` puts the repo's files in the draft, replacing what's there; runs switch once those are published and you call `choose_files_source`.
+- **Put files in a repo** with `save_files_to_repo`. Suggest a folder, such as `.agents/skills/kpi-pulse`, and get a yes to the full path first, because files there with the same names are overwritten. It saves published files only, so a new job's instructions can go to a repo after the person publishes the job. Runs then read the repo, or once the pull request is merged if it opens one.
 
 ## Writing the instructions
 

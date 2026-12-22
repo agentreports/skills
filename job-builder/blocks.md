@@ -5,7 +5,7 @@ A report template is a list of sections. Each section is a titled group of block
 ## The report's opening
 
 **Title and Overview** (`header`):
-- The report title is fixed by default, from `title_pattern` (such as `{{job_name}} {{period}}`). For a title the agent writes each run, set `header.writing.title` with instructions; `title_pattern` stays its fallback. A title the agent writes also shows in the Inbox, in search, in the browser tab and as `{{report_title}}` in the email.
+- The report title is fixed by default, from `title_pattern` (such as `{{job_name}} {{period}}`). It heads the report page, with the period in a lighter style. For a title the agent writes each run, set `header.writing.title` with instructions; `title_pattern` stays its fallback. A title the agent writes also shows in the Inbox, in search, in the browser tab and as `{{report_title}}` in the email.
 - `name` heads the Overview card (Overview by default) and names it in the nav. `nav_label` names it in the nav instead, and `nav_hidden: true` leaves it out of the nav.
 - `intro` is the overview, in Markdown. The agent writes it each run by default (`writing.description`); give it instructions, or leave `description` out of `writing` to keep `intro` fixed. Send `writing` back as `get_template` gave it, or the overview turns fixed.
 - `web.overview: false` hides the overview on the report page; the title always shows there. `email.title` and `email.overview` set to `false` leave either out of the email.
@@ -14,11 +14,11 @@ A report template is a list of sections. Each section is a titled group of block
 **Needs you** (`needs_you`): the decisions waiting on the reader, gathered from every decision block.
 - `name` (Needs you by default), `intro` (its description), `nav_label` and `nav_hidden` work as on the header.
 - `writing` takes a description only, for an intro the agent writes each run. The name stays fixed.
-- `web: { list, status }` and `email: { list, status }` show or hide the list and the status line, such as "👉 2 items need you", which caps the top of the Overview card. By default the list shows on both, and the status line shows in email only.
+- `web: { list, status }` and `email: { list, status }` show or hide the list and the status, such as "2 need you". The status is the banner in the report's header on the web, and a line over the overview in email. All four show by default.
 
 ## The report email
 
-Set the email's From name, subject and preheader with `set_email_template`. They mix text and tags, such as `{{report_title}}`, `{{job_name}}`, `{{period}}`, `{{date}}`, `{{headline}}` and `{{your_status}}`; the tool's description lists them all. The subject can't use the headline or status tags (`{{headline}}`, `{{your_status}}`, `{{needs_you_count}}`, `{{status_emoji}}`, `{{item_count}}`); put those in the preheader.
+Set the email's subject and preheader with `set_email_template`. They mix text and tags, such as `{{report_title}}`, `{{job_name}}`, `{{period}}`, `{{date}}`, `{{headline}}` and `{{your_status}}`; the tool's description lists them all. The subject can't use the headline or status tags (`{{headline}}`, `{{your_status}}`, `{{needs_you_count}}`, `{{status_emoji}}`, `{{item_count}}`); put those in the preheader.
 
 - `{{ai_writes}}` marks a part the agent writes each run, such as `{{job_name}} · {{ai_writes}}`. Tell it how with `subject_instructions` or `preheader_instructions` (in the template, `email_instructions: { subject, preheader }`).
 - When the agent sends nothing for it, the tag drops out with its separator (" · ", " - " or " | ").
