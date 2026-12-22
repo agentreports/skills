@@ -49,6 +49,8 @@ You can still create drafts beyond the room left. They wait in Drafts until ther
 
 ## 5 · Fill the gaps, one skill at a time
 
+With more than five picks, take them five at a time: read, create and adapt five (steps 5 to 7), say how many are left, then read the next five. Their files are too much to hold at once. If one skill can't be read, carry on with the others and name it in the hand back.
+
 For each pick, read the whole skill first, then work out:
 
 - **Title** and a one-line description.
@@ -63,9 +65,9 @@ When the skill states or clearly implies an answer, use it. When it implies one 
 
 When a skill is messy, very large, or needs tools you can't reach, or they say they have no time, offer a custom job for it with `get_custom_job_link` instead of guessing.
 
-## 6 · Create the drafts in one batch
+## 6 · Create the drafts
 
-Create all the picks one after another, each with `create_job` and the same `import_id`, then its instructions, template, email lines (`set_email_template`) and setup, as in SKILL.md › Draft and hand back. Write the instructions as the skill has them; don't adapt them yet. Don't stop to show each one or ask for a round of changes; each draft's setup is where they check them. Leave improvements and knowledge at their defaults unless a skill clearly needs knowledge.
+Create the picks one after another, each with `create_job` and the same `import_id`, then its instructions, template, email lines (`set_email_template`) and setup, as in SKILL.md › Draft and hand back. Write the instructions as the skill has them; don't adapt them yet. Don't stop to show each one or ask for a round of changes; each draft's setup is where they check them. Leave improvements and knowledge at their defaults unless a skill clearly needs knowledge.
 
 ## 7 · Adapt each draft for Agent Reports
 
@@ -73,4 +75,4 @@ Go through `adapt.md` for each draft: its change types, known groups, catch-all 
 
 ## 8 · Hand back
 
-End with a short summary: each draft's name, its schedule, what you guessed, and how many changes you suggested for it. For skills kept in GitHub, say that accepted changes open a pull request. Then the Drafts link: "Continue setup on each one there, and publish the ones you're happy with." Don't publish or run them, even when asked; publishing is theirs to do in the app.
+End with a short summary: each draft's name, its schedule, what you guessed, and how many changes you suggested for it, then any skill you couldn't import and why. For skills kept in GitHub, say that accepted changes open a pull request. Then the Drafts link: "Continue setup on each one there, and publish the ones you're happy with." Don't publish or run them, even when asked; publishing is theirs to do in the app.
