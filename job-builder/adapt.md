@@ -22,12 +22,12 @@ One clash per change, and either `changes` or a `setting`, never both. Each must
 
 - `replace`: **Replace with Agent Reports.** The skill does by hand what Agent Reports does, such as sending email. Cut those steps, and say what Agent Reports does instead.
 - `move_to_template`: **Move to the report template.** The skill spells out the report's layout or an example. Build it into the template's sections and blocks during the import, then cut it from the instructions.
-- `move_to_schedule`: **Move to the schedule.** Timing rules belong in the job's schedule, not the instructions.
+- `move_to_schedule`: **Move to the schedule.** The instructions say when or how often to run. Cut those words; the job's schedule decides that.
 - `move_to_people`: **Move to recipients and decider.** Names and addresses of who gets the report or approves belong in the job's people.
 - `move_to_knowledge`: **Move to knowledge.** Knowledge another job could use, such as a voice guide or product facts.
 - `remove`: **Remove.** Steps that don't apply at all here, such as starting a session manager.
 - `check`: **Check this.** Something you can't settle; the person keeps the line or removes it.
-- `cant_do_yet`: **Can't do yet.** Something Agent Reports can't do, such as running on an event. Say what it would take, and keep the step unless removing it is clearly right.
+- `cant_do_yet`: **Can't do yet.** Something the skill does that Agent Reports can't, such as chatting with the person partway through a run. Say what it would take, and keep the step unless removing it is clearly right.
 
 ## Known groups
 
@@ -36,7 +36,8 @@ Look for each of these. Most skills hit several.
 - **Delivery.** Email, Slack, Discord, SMS, AgentMail, SMTP, Resend, subject lines, inboxes. Agent Reports delivers the report and its email: `replace`. Email lines go to `set_email_template`.
 - **Report shape.** Templates, examples, layout. Turn them into blocks during the import (`blocks.md`): `move_to_template`.
 - **People in the loop.** Approvals, reply commands ("reply YES to send"), draft and confirm. These become decisions in the report, which people answer in Agent Reports or by replying to the email: `replace`, with a decision block in the template.
-- **Timing.** Cron lines, weekday and time rules, skip rules ("skip holidays"). Set the schedule and `move_to_schedule`. A rule the schedule can't express, such as an event trigger or a holiday skip: `cant_do_yet`.
+- **Timing.** Instructions say what a run does, never when it runs. Cut every mention with `move_to_schedule`: cron lines, days and times, cadences ("every other Sunday"), triggers ("when a client signs"), skip rules ("skip holidays"), and the same words in a skill's `description`. Do this even when the job's schedule already matches or can't express the rule. In the reason, give the timing you cut and, when the job's schedule differs, how. Keep the dates a run works on, such as "compare the last 7 days", and deadlines in the work itself.
+  - **Several cadences with different work,** such as a check every other week and an audit each quarter: this job keeps the work its schedule is for. File each other cadence's work as its own `check` whose edit cuts it, with a reason that says it needs its own job and on what schedule. Leave those lines out of the `move_to_schedule` edits, so the two never change the same line.
 - **Memory and logs.** Log files, notes files, "remember what you sent last time". Each run can read the job's past reports and the latest reports of other jobs with `list_reports`, `search_reports` and `get_report`: `replace`.
 - **Host plumbing.** Secret paths, sync scripts, session managers, machine-specific folders: `remove`, or `check` when a step may still matter.
 - **Personas and other agents.** "You are Bot", handing off to another agent, multi-agent setups: `check`.
