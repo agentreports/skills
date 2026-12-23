@@ -71,7 +71,7 @@ Create the picks one after another, each with `create_job` and the same `import_
 
 ## 7 · Adapt each draft for Agent Reports
 
-Go through `adapt.md` for each draft: its change types, known groups, catch-all and the rubric. File every clash with `suggest_import_change` on that draft, one clash per change, each with a type, a reason, `still_says` and the file's edits. The person accepts or skips each one while finishing the draft.
+Go through `adapt.md` for each draft: its change types, known groups, catch-all and the rubric. File every clash with `suggest_import_change` on that draft, one clash per change, each with a type, a reason, `still_says` and the file's edits. The person can accept or skip each one, before or after publishing.
 
 ## 8 · Hand back
 

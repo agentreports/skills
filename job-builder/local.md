@@ -28,8 +28,8 @@ When the person connects Agent Reports and asks you to push it:
 1. Read the whole folder first.
 2. `list_workspaces`, and ask which workspace if there are several.
 3. `create_job` with the title, description, schedule and `improvements_mode` from `job.json`. Ask whether the schedule should start later than today or stop on an end date, and add `starts_on` or `ends_on` if so.
-4. `write_file` for `INSTRUCTIONS.md` and any other instruction files. They go live when the person publishes the job.
+4. `write_file` for `INSTRUCTIONS.md` and any other instruction files. Each save counts from the job's next run, and a draft doesn't run until the person publishes it.
 5. `list_knowledge`; reuse matching items with `attach_knowledge_item`, and add the rest from `knowledge/` with `create_knowledge_item`.
-6. `update_template` with `report-template.json`. It saves the draft template only. Then `set_email_template` for its email lines.
+6. `update_template` with `report-template.json`. Then `set_email_template` for its email lines.
 7. `list_people` to match the emails in `job.json`, then `update_job_setup` for `recipient_ids`, `decider_id` and `improvement_watcher_ids`. If someone isn't in the workspace, say who and leave them out.
-8. Give them the job's link: "Review it in Agent Reports and press Publish." The job stays a draft. Don't publish or run it, even when asked.
+8. Give them the job's link: "Review it in Agent Reports and press Publish job." The job stays a draft. Don't publish or run it, even when asked.

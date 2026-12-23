@@ -55,8 +55,8 @@ Also run `rubric.md` against the instructions: one clear outcome, named sources,
 
 ## What the person sees
 
-An import's changes are a step in the draft's setup, Suggested changes. They accept or skip each one, or accept them all, and nothing is saved until they continue. A skipped change is never suggested again, in runs or reviews: during a run or review, read `turned_down` in `get_job` first; otherwise `list_improvements` with status `rejected`.
+An import's changes are a step in the draft's setup, Suggested changes. They're optional: the person can accept, skip or leave each one, nothing is saved until they continue, and the job can be published with some still waiting on its Improvements tab. A skipped change is never suggested again, in runs or reviews: during a run or review, read `turned_down` in `get_job` first; otherwise `list_improvements` with status `rejected`.
 
 For a skill kept in GitHub, everything they accept goes into one pull request. The job uses the current instructions until it's merged, and merging changes the skill everywhere else they use it. They can copy the skill into Agent Reports at that step instead, which leaves the repo alone.
 
-When they settle the changes with you in the chat, call `settle_import_changes` once, with the ids they accepted.
+When they settle the changes with you in the chat, call `settle_import_changes` once, with the ids they accepted in `accept` and the ones they turned down in `skip`. Leave out any they didn't decide.
