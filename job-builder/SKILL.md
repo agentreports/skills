@@ -100,7 +100,7 @@ The agent writes each decision's options and recommendation every run; the templ
 4. **In Agent Reports:**
    - `create_job` with the title, area, schedule, `runs_in` (only when they picked more than one workspace), `recipient_ids`, `decider_id`, `agent_id`, `improvements_mode` and `improvement_watcher_ids`, plus `from_name` and `notifications` when they differ from the defaults. All of these but the title, area, `runs_in` and `improvements_mode` are for `workspace_id` only.
    - In several workspaces, each other one starts with the schedule, agent and From name you passed to `create_job`, and only this person as recipient. Give them the same people with `copy_workspace_settings` (`people`), which lists anyone left out because they can't open a workspace. Set what differs with `update_job_setup` and that `workspace_id`. An agent, schedule or From name you set after `create_job`, or on a library job, reaches only the `workspace_id` you pass, so copy it to the others too (`schedule`, `agent`, or `notifications` for the From name).
-   - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way. If the instructions live in a repo, `link_repo` the job to that skill's folder or file instead, never the whole repo. A job that already has files, such as a library job, keeps running from those unless you pass `use: true`.
+   - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way. If the instructions live in a repo, `link_repo` the job to that skill's folder or file instead, never the whole repo. On a job that already has files, such as a library job, the repo's files take their place.
    - `create_knowledge_item` or `attach_knowledge_item` for knowledge. For material in a repo, create the item, then `link_repo` it with its `item_id`.
    - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the header, Needs you, sections and blocks.
    - `set_email_template` for the subject and preheader, which every workspace shares, with `subject_instructions` or `preheader_instructions` for any `{{ai_writes}}` part.
@@ -110,10 +110,10 @@ The agent writes each decision's options and recommendation every run; the templ
 
 ## Files in Agent Reports or GitHub
 
-A job's instructions, or a knowledge item, can have files kept in Agent Reports and a linked GitHub folder at the same time. Runs read only one of them, and `list_files` shows which as `source`.
-- **Switch between them** with `choose_files_source`, only when the person asks. Neither copy is deleted.
-- **Edit the ones runs read.** When that's GitHub, the change belongs in the repo. To move to editing in Agent Reports, `copy_files_from_repo` puts the repo's files in the draft, replacing what's there; runs switch once those are published and you call `choose_files_source`.
-- **Put files in a repo** with `save_files_to_repo`. Suggest a folder, such as `.agents/skills/kpi-pulse`, and get a yes to the full path first, because files there with the same names are overwritten. It saves published files only, so a new job's instructions can go to a repo after the person publishes the job. Runs then read the repo, or once the pull request is merged if it opens one.
+A job's instructions, or a knowledge item, are kept in Agent Reports or in a linked GitHub folder, never both. `list_files` shows which as `source`.
+- **Linked to GitHub.** `write_file` is refused; the change belongs in the repo.
+- **Move them to GitHub** with `save_files_to_repo`. Suggest a folder, such as `.agents/skills/kpi-pulse`, and get a yes to the full path first, because files there with the same names are overwritten. It moves published files only, so a new job's instructions can go to a repo after the person publishes the job. Runs then read the repo, or once the pull request is merged if it opens one.
+- **Stop using GitHub** with `link_repo` and `unlink: true`, only when the person asks. The linked files are copied into Agent Reports, where runs read them, and the repo doesn't change.
 
 ## Writing the instructions
 
