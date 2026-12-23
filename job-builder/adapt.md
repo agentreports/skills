@@ -11,9 +11,12 @@ Give each change:
 - **`type`**, one of the change types below.
 - **`reason`**: one or two sentences on what clashes and why the change fixes it, such as "Agent Reports emails the report itself, so the AgentMail steps would send it twice."
 - **`still_says`**: what the instructions keep doing until it's approved, in a few words that follow "still say to", such as `email via AgentMail` or `log each run to ~/ops/kpi-log.md`.
-- **`changes`**: each file's path and its `edits`, exact old-to-new replacements on the file as it is now. Each old text must appear once, so include enough around it. Pass a file's whole `content` only when it's new or short, and never shorten a file with a placeholder. Give a `check` the edit that removes the line it asks about, so the person can choose Keep it or Remove it. Only `cant_do_yet`, or a `check` with no line to remove, comes without changes.
+- **`changes`**: each file's path and its `edits`, exact old-to-new replacements on the file as it is now. Each old text must appear once, so include enough around it. Pass a file's whole `content` only when it's new or short, and never shorten a file with a placeholder.
+- **`setting`**, during an import only, instead of `changes`, when the fix is one of the job's settings rather than its instructions: `runs_in`, `schedule`, `recipient_ids` with `decider_id`, or `agent_id`, holding the value you suggest. The person sees that setting filled in on the card and can adjust it before applying it. Say in the reason why it should change, not where to click. For example, a skill that works in one Discord server but was picked for seven workspaces gets `setting: { runs_in: [<the one that fits>] }`.
 
-One clash per change, and each must stand on its own: the person accepts or skips each one separately.
+Give a `check` the edit that removes the line it asks about, so the person can choose Keep it or Remove it. Only `cant_do_yet`, or a `check` with no line to remove and no setting to change, comes without either. Use it for what lives outside Agent Reports, such as a token the agent needs or another routine to turn off.
+
+One clash per change, and either `changes` or a `setting`, never both. Each must stand on its own: the person accepts or skips each one separately.
 
 ## Change types
 
