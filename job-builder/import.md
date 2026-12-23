@@ -59,9 +59,9 @@ For each pick, read the whole skill first, then work out:
 - **Agent:** in several workspaces, leave `agent_id` out unless the person names an agent for the default one. Each workspace starts with the agent that already runs most of its jobs, or the account's only agent, and the draft asks for one where there's neither. With one workspace, call `list_agents` once: use the only agent, or with several ask once which runs these jobs. With none, leave it out; the draft asks them to connect one before publishing.
 - **Where it runs:** pass the answer from step 3 as `runs_in` on `create_job`, the default first, with `workspace_id` set to the default. For knowledge, pass `scope_workspace_ids` to `create_knowledge_item`, or an empty list for all workspaces. Don't ask again.
 - **People:** call `list_people` once. With one person in the account, the report goes to them and there's no decider; don't ask. With two or more, ask who gets each report and who decides. In several workspaces, ask about the default one only. The others copy it, leaving out anyone who can't open them.
-- **Report template:** what the skill produces maps to sections and blocks. Start from `list_starter_templates` when one fits, and see `blocks.md`. A template you designed from the skill's output, rather than one it spells out, counts as guessed.
+- **Report template:** what the skill produces maps to sections and blocks. Start from `list_starter_templates` when one fits, and see `blocks.md`.
 
-When the skill states or clearly implies an answer, use it. When it implies one only loosely, make the pick yourself and flag it. When it gives no hint at all, ask one short question, such as "How often should the SEO audit run?" Flag what you inferred in `guessed` on `create_job` or `update_job_setup`: `instructions`, `schedule`, `recipients`, `decider` or `report_template`. The draft asks them about each one before it's ready to publish. A choice with only one option, such as the account's only person, isn't a guess.
+When the skill states or clearly implies an answer, use it. When it implies one only loosely, pick what fits best. When it gives no hint at all, ask one short question, such as "How often should the SEO audit run?"
 
 When a skill is messy, very large, or needs tools you can't reach, or they say they have no time, offer a custom job for it with `get_custom_job_link` instead of guessing.
 
@@ -75,4 +75,4 @@ Go through `adapt.md` for each draft: its change types, known groups, catch-all 
 
 ## 8 · Hand back
 
-End with a short summary: each draft's name, its schedule, what you guessed, and how many changes you suggested for it, then any skill you couldn't import and why. For skills kept in GitHub, say that accepted changes open a pull request. Then the Drafts link: "Continue setup on each one there, and publish the ones you're happy with." Don't publish or run them, even when asked; publishing is theirs to do in the app.
+End with a short summary: each draft's name, its schedule, what you chose where the skill didn't say, and how many changes you suggested for it, then any skill you couldn't import and why. For skills kept in GitHub, say that accepted changes open a pull request. Then the Drafts link: "Look over each one there, and publish the ones you're happy with." Don't publish or run them, even when asked; publishing is theirs to do in the app.
