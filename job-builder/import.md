@@ -1,12 +1,12 @@
 # Bringing in skills they already have
 
-Use this when the person wants to turn agent skills or prompts they already use into jobs, instead of building one new job. You find their skills, they pick which to bring in, and you create one draft job per pick in a single import. They review each draft from Drafts, on the Jobs page, and publish there. You never publish or run them.
+Use this when the person wants to turn agent skills or prompts they already use into jobs, instead of building one new job. You find their skills, they pick which to bring in, and you create one inactive job per pick in a single import. They go through your suggestions and activate the jobs from the Jobs page, which shows what's left of the import. You never activate or run them.
 
 Keep it fast: they already wrote the process once. Infer everything you can from each skill, and ask only what you can't work out.
 
 ## 1 · Start the import
 
-If the prompt they pasted gives an `import_id`, use it and the review link it ends with. Otherwise call `start_import`, which returns both (`import_id` and `url`, the Drafts page). An import belongs to the account, so don't ask for a workspace here. If they belong to several accounts, pass the `account_id` they mean. Keep the `import_id` for every `create_job` below, and the link for the end.
+If the prompt they pasted gives an `import_id`, use it and the review link it ends with. Otherwise call `start_import`, which returns both (`import_id` and `url`, the Jobs page with this import's jobs). An import belongs to the account, so don't ask for a workspace here. If they belong to several accounts, pass the `account_id` they mean. Keep the `import_id` for every `create_job` below, and the link for the end.
 
 ## 2 · Find their skills
 
@@ -39,13 +39,13 @@ Base each suggestion on what the skill says: a product or client it names, else 
 
 ## 4 · Check their plan
 
-Call `get_billing` before you create anything. Drafts never count toward the plan. A job counts once it's published, so compare the picks with the room left (`limits.jobs` minus `usage.jobs`; an `unlimited` account has no cap). When the picks don't all fit, tell them how many fit and offer:
+Call `get_billing` before you create anything. Inactive jobs never count toward the plan. A job counts once it's active, so compare the picks with the room left (`limits.jobs` minus `usage.jobs`; an `unlimited` account has no cap). When the picks don't all fit, tell them how many fit and offer:
 
 - **Bring in only what fits** now, and the rest later.
 - **Upgrade.** An Owner upgrades at the `billing_url` from `get_billing`. An Editor can't change the plan; offer to ask the Owner with `ask_owner_to_upgrade` (`limit: "jobs"`), and call it only after they say yes.
 - **A custom job:** the Agent Reports team builds the jobs with them. Call `get_custom_job_link` with a `description` that lists the picked skills and what each is for, and the `size` that covers them, and share the link. Only the Owner can buy one.
 
-You can still create drafts beyond the room left. They wait in Drafts until there's room to publish them.
+You can still create jobs beyond the room left. They stay inactive until there's room to activate them.
 
 ## 5 · Fill the gaps, one skill at a time
 
@@ -56,7 +56,7 @@ For each pick, read the whole skill first, then work out:
 - **Title** and a one-line description.
 - **Instructions.** To keep a skill in GitHub, `link_repo` the job to that skill's own folder, never the whole repo. To copy it, pass where it came from as `source` on `create_job`, then write its files with `write_file`, naming the core file `INSTRUCTIONS.md` as in SKILL.md › Writing the instructions. Copy every other file in the skill's folder too, such as `templates/` and `examples/`, however long: the instructions read them at run time, so a job without them runs wrong.
 - **Schedule,** from what the skill says or implies, such as "every Monday". Jobs run on a schedule, not on events, so for a skill started by an event ("when a new client signs") pick a schedule that checks for new events often enough, such as weekdays at 9:00, or `on_demand` when it only runs when asked. In several workspaces, the schedule you pass goes to the default one and the others copy it. See SKILL.md › Timing and people for the `schedule` object.
-- **Agent:** in several workspaces, leave `agent_id` out unless the person names an agent for the default one. Each workspace starts with the agent that already runs most of its jobs, or the account's only agent, and the draft asks for one where there's neither. With one workspace, call `list_agents` once: use the only agent, or with several ask once which runs these jobs. With none, leave it out; the draft asks them to connect one before publishing.
+- **Agent:** in several workspaces, leave `agent_id` out unless the person names an agent for the default one. Each workspace starts with the agent that already runs most of its jobs, or the account's only agent, and the job asks for one where there's neither. With one workspace, call `list_agents` once: use the only agent, or with several ask once which runs these jobs. With none, leave it out; the job asks them to connect one before they activate it.
 - **Where it runs:** pass the answer from step 3 as `runs_in` on `create_job`, the default first, with `workspace_id` set to the default. For knowledge, pass `scope_workspace_ids` to `create_knowledge_item`, or an empty list for all workspaces. Don't ask again.
 - **People:** call `list_people` once. With one person in the account, the report goes to them and there's no decider; don't ask. With two or more, ask who gets each report and who decides. In several workspaces, ask about the default one only. The others copy it, leaving out anyone who can't open them.
 - **Report template:** what the skill produces maps to sections and blocks. Start from `list_starter_templates` when one fits, and see `blocks.md`.
@@ -65,14 +65,14 @@ When the skill states or clearly implies an answer, use it. When it implies one 
 
 When a skill is messy, very large, or needs tools you can't reach, or they say they have no time, offer a custom job for it with `get_custom_job_link` instead of guessing.
 
-## 6 · Create the drafts
+## 6 · Create the jobs
 
-Create the picks one after another, each with `create_job` and the same `import_id`, then its instructions, template, email lines (`set_email_template`) and setup, as in SKILL.md › Draft and hand back. Write the instructions as the skill has them; don't adapt them yet. Don't stop to show each one or ask for a round of changes; each draft's setup is where they check them. Leave improvements and knowledge at their defaults unless a skill clearly needs knowledge.
+Create the picks one after another, each with `create_job` and the same `import_id`, then its instructions, template, email lines (`set_email_template`) and setup, as in SKILL.md › Draft and hand back. Write the instructions as the skill has them; don't adapt them yet. Don't stop to show each one or ask for a round of changes; they check them in Agent Reports. Leave suggestions and knowledge at their defaults unless a skill clearly needs knowledge.
 
-## 7 · Adapt each draft for Agent Reports
+## 7 · Adapt each job for Agent Reports
 
-Go through `adapt.md` for each draft: its change types, known groups, catch-all and the rubric. File every clash with `suggest_import_change` on that draft, one clash per change, each with a type, a reason, `still_says` and the file's edits. The person can accept or skip each one, before or after publishing.
+Go through `adapt.md` for each job: its change types, known groups, catch-all and the rubric. File every clash with `suggest_import_change` on that job, one clash per change, each with a type, a reason, `still_says` and the file's edits. The person can accept or skip each one, before or after activating the job.
 
 ## 8 · Hand back
 
-End with a short summary: each draft's name, its schedule, what you chose where the skill didn't say, and how many changes you suggested for it, then any skill you couldn't import and why. For skills kept in GitHub, say that accepted changes open a pull request. Then the Drafts link: "Look over each one there, and publish the ones you're happy with." Don't publish or run them, even when asked; publishing is theirs to do in the app.
+End with a short summary: each job's name, its schedule, what you chose where the skill didn't say, and how many suggestions you made for it, then any skill you couldn't import and why. For skills kept in GitHub, say that what they accept goes into one pull request per repo. Then the import's link: "Go through the suggestions there, then activate the jobs you're happy with." Don't activate or run them, even when asked; the first activation is theirs to do in the app.

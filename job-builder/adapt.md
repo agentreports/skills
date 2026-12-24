@@ -1,8 +1,8 @@
 # Adapting a skill for Agent Reports
 
-A skill written for another setup assumes things Agent Reports does differently: how reports are delivered, who approves what, when it runs, where it keeps notes. Use this checklist when you bring a skill in (import.md) and when you review a job.
+A skill written for another setup assumes things Agent Reports does differently: how reports are delivered, who approves what, when it runs, where it keeps notes. Use this checklist when you bring a skill in (import.md) and when you check a job.
 
-**Import first, adapt second.** Bring each skill in as it is, so the draft's instructions match the original. Then file every clash as its own change for the person to approve, with `suggest_import_change` during an import (or `suggest_improvement` with the review's `work_id` during a review). Never rewrite the instructions silently.
+**Import first, adapt second.** Bring each skill in as it is, so the job's instructions match the original. Then file every clash as its own suggestion for the person to accept or skip, with `suggest_import_change` during an import (or `suggest_change` with the check's `work_id` during a check). Never rewrite the instructions silently.
 
 ## Each change
 
@@ -10,7 +10,7 @@ Give each change:
 
 - **`type`**, one of the change types below.
 - **`reason`**: one or two sentences on what clashes and why the change fixes it, such as "Agent Reports emails the report itself, so the AgentMail steps would send it twice."
-- **`still_says`**: what the instructions keep doing until it's approved, in a few words that follow "still say to", such as `email via AgentMail` or `log each run to ~/ops/kpi-log.md`.
+- **`still_says`**: what the instructions keep doing until it's accepted, in a few words that follow "still say to", such as `email via AgentMail` or `log each run to ~/ops/kpi-log.md`.
 - **`changes`**: each file's path and its `edits`, exact old-to-new replacements on the file as it is now. Each old text must appear once, so include enough around it. Pass a file's whole `content` only when it's new or short, and never shorten a file with a placeholder.
 - **`setting`**, during an import only, instead of `changes`, when the fix is one of the job's settings rather than its instructions: `runs_in`, `schedule`, `recipient_ids` with `decider_id`, or `agent_id`, holding the value you suggest. The person sees that setting filled in on the card and can adjust it before applying it. Say in the reason why it should change, not where to click. For example, a skill that works in one Discord server but was picked for seven workspaces gets `setting: { runs_in: [<the one that fits>] }`.
 
@@ -23,7 +23,7 @@ One clash per change, and either `changes` or a `setting`, never both. Each must
 - `replace`: **Replace with Agent Reports.** The skill does by hand what Agent Reports does, such as sending email. Cut those steps, and say what Agent Reports does instead.
 - `move_to_template`: **Move to the report template.** The skill spells out the report's layout or an example. Build it into the template's sections and blocks during the import, then cut it from the instructions.
 - `move_to_schedule`: **Move to the schedule.** The instructions say when or how often to run. Cut those words; the job's schedule decides that.
-- `move_to_people`: **Move to recipients and decider.** Names and addresses of who gets the report or approves belong in the job's people.
+- `move_to_people`: **Move to recipients and decider.** Names and addresses of who gets the report or decides belong in the job's people.
 - `move_to_knowledge`: **Move to knowledge.** Knowledge another job could use, such as a voice guide or product facts.
 - `remove`: **Remove.** Steps that don't apply at all here, such as starting a session manager.
 - `check`: **Check this.** Something you can't settle; the person keeps the line or removes it.
@@ -55,8 +55,8 @@ Also run `rubric.md` against the instructions: one clear outcome, named sources,
 
 ## What the person sees
 
-An import's changes are a step in the draft's setup, Suggested changes. They're optional: the person can accept, skip or leave each one, nothing is saved until they continue, and the job can be published with some still waiting on its Improvements tab. A skipped change is never suggested again, in runs or reviews: during a run or review, read `turned_down` in `get_job` first; otherwise `list_improvements` with status `rejected`.
+Your changes are on the job's Suggestions tab, under Fit for Agent Reports. They're optional: the person can accept, skip or leave each one, and the job can be activated with some still waiting. The Jobs page shows what's left of the import, with a button that goes from one job's suggestions to the next, then to activating. A skipped change is never suggested again, in runs or checks: during a run or check, read `turned_down` in `get_job` first; otherwise `list_suggestions` with status `skipped`.
 
-For a skill kept in GitHub, everything they accept goes into one pull request. The job uses the current instructions until it's merged, and merging changes the skill everywhere else they use it. They can copy the skill into Agent Reports at that step instead, which leaves the repo alone.
+For skills kept in GitHub, what they accept across the whole import goes into one pull request per repo, opened when they finish the last job. They can activate the jobs before it's merged; runs use the current instructions until then, and merging changes the skill everywhere else they use it. Unlink GitHub on the Suggestions tab copies the skill into Agent Reports instead, which leaves the repo alone.
 
-When they settle the changes with you in the chat, call `settle_import_changes` once, with the ids they accepted in `accept` and the ones they turned down in `skip`. Leave out any they didn't decide.
+When they settle the suggestions with you in the chat, call `settle_suggestions` once per job, with the ids they accept in `accept` and the ones they skip in `skip`. Leave out any they didn't decide. After the last job of an import, call `finish_import_review`, which opens the pull requests.

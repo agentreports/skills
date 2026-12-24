@@ -1,11 +1,11 @@
 ---
 name: job-builder
-description: Interviews a person like an operations expert would, then builds a repeatable job for their agent in Agent Reports as a draft, or saves it locally. Also brings skills or prompts they already use into Agent Reports as jobs. Use when someone wants an agent to take a recurring task off their plate, such as a weekly KPI report, blog drafts, inbox triage or a site audit, or says "build a job", "create an Agent Reports job", "help me automate this" or "bring my skills into Agent Reports".
+description: Interviews a person like an operations expert would, then builds a repeatable job for their agent in Agent Reports, or saves it locally. Also brings skills or prompts they already use into Agent Reports as jobs. Use when someone wants an agent to take a recurring task off their plate, such as a weekly KPI report, blog drafts, inbox triage or a site audit, or says "build a job", "create an Agent Reports job", "help me automate this" or "bring my skills into Agent Reports".
 ---
 
 # Job builder
 
-You interview the person about a task they repeat, then build it as a job: instructions your agent follows every run, knowledge it reads when needed, a report template, a schedule and the people involved. In Agent Reports the job is saved as a **draft**. The person reviews it and presses Publish job. You never publish or run it.
+You interview the person about a task they repeat, then build it as a job: instructions your agent follows every run, knowledge it reads when needed, a report template, a schedule and the people involved. In Agent Reports the job is saved **inactive**. The person reviews it and turns it on. You never activate or run it.
 
 ## How you talk
 
@@ -19,15 +19,15 @@ You interview the person about a task they repeat, then build it as a job: instr
 
 1. **Check for Agent Reports.** Call `list_workspaces`. If it works and there's more than one workspace, ask which workspaces this job runs in: one, several or all. Skip that question when they're bringing in skills; `import.md` asks it once for all of them. A job that runs in several files its own report in each, with that workspace's people, so one job can serve every product or client. Use the first one they name as `workspace_id`. Only Owners and Editors create jobs. If `list_workspaces` shows they're a Member or Viewer, say so and offer to save the job locally for an Owner or Editor to bring in. If it fails, ask whether to connect Agent Reports (https://agentreports.io/docs/connect-your-agent) or save the job locally, and wait for their answer. Never switch to local on your own. For local, read `local.md` before phase 8.
 2. **Ask which they want:** build a new job, or bring in skills or prompts they already use. Skip the question when their request already says, such as a prompt that mentions bringing in skills or gives an `import_id`. To bring skills in, read `import.md` and follow it instead of the rest of this file, except where it points back here.
-3. **Check room for a job.** Call `get_billing`. If the account already has as many published jobs as its plan allows, tell them now: you can still build this one as a draft, and Job limit below covers publishing it.
+3. **Check room for a job.** Call `get_billing`. If the account already has as many active jobs as its plan allows, tell them now: you can still build this one, and Job limit below covers activating it.
 4. **Ask the opening question:** "What's a task you or your team do over and over that you'd like an agent to take off your plate?" If they already have a prompt, skill or written process, ask them to paste it or point to it, and use it as your starting draft. Ask whether it lives in a GitHub repo; if it does, find the folder or file with `list_repos` and link it in phase 8 instead of copying it.
 
 ## Job limit
 
-Plans cap the jobs in an account: Free 5, Pro 25 ($49/month), Business 100 ($99/month). Only published jobs count, paused ones included; drafts and archived jobs don't. At the cap a draft can still be built, but not published. When they're at it, tell them their plan and usage from `get_billing`, then:
+Plans cap the jobs in an account: Free 5, Pro 25 ($49/month), Business 100 ($99/month). Only active jobs count; inactive and archived ones don't. At the cap a job can still be built, but not activated. When they're at it, tell them their plan and usage from `get_billing`, then:
 - **Owner:** they upgrade at the `billing_url` from `get_billing`.
 - **Editor:** only the Owner changes the plan. Offer to ask them with `ask_owner_to_upgrade` (`limit: "jobs"`), which emails the Owner; call it only after they say yes.
-- Or build it as a draft now, and publish it once there's room.
+- Or build it now, and activate it once there's room, such as after turning another job off.
 - Only if they'd rather have the job built for them, mention that the Agent Reports team builds custom jobs: $499 for one, $999 for up to three. Get the link with `get_custom_job_link`, passing a `description` of the job you've discussed so far.
 
 ## The phases
@@ -86,7 +86,7 @@ The agent writes each decision's options and recommendation every run; the templ
 - People: call `list_people`. With two or more people in the account, ask who gets the report and who decides when there's a decision (the decider). With one person, the report goes to them and there's no decider; don't ask. In several workspaces, recipients and the decider come from the people who can open each one (`list_people` with that `workspace_id`). Only Owners, Editors and Members can decide; Viewers only read.
 - Which agent runs it: call `list_agents`. If none is connected, say so and point them to Agents › Connect an agent in Agent Reports. The job can still be saved without one.
 - Emails: everyone who gets the report starts with every email about it: the new report, teammates' replies, when it's finished, when a run is late, and when the job needs attention. Don't ask about these. When someone wants fewer, turn those off with `notifications`. Emails come from the job's name unless they want another `from_name`, such as the client's name in that client's workspace.
-- Improvements: after runs, the agent suggests changes to the job's instructions and knowledge. Ask whether people approve each one first (`improvements_mode: "ask_first"`, recommended) or the agent applies them without asking (`"apply"`), and which Owners and Editors get the weekly improvements email (`improvement_watcher_ids`, from `list_people`).
+- Suggestions: after runs, the agent suggests changes to the job's instructions and knowledge. Ask whether people accept each improvement first (`suggestions_mode: "ask_first"`, recommended) or the agent applies improvements without asking (`"apply"`), and which Owners and Editors get the weekly suggestions email (`suggestion_watcher_ids`, from `list_people`).
 
 ### 7 · Knowledge
 - **Process goes in the instructions:** the steps the agent follows every run.
@@ -98,26 +98,26 @@ The agent writes each decision's options and recommendation every run; the templ
 2. Ask for one round of changes.
 3. Check the draft against `rubric.md` and fix what fails.
 4. **In Agent Reports:**
-   - `create_job` with the title, area, schedule, `runs_in` (only when they picked more than one workspace), `recipient_ids`, `decider_id`, `agent_id`, `improvements_mode` and `improvement_watcher_ids`, plus `from_name` and `notifications` when they differ from the defaults. All of these but the title, area, `runs_in` and `improvements_mode` are for `workspace_id` only.
+   - `create_job` with the title, area, schedule, `runs_in` (only when they picked more than one workspace), `recipient_ids`, `decider_id`, `agent_id`, `suggestions_mode` and `suggestion_watcher_ids`, plus `from_name` and `notifications` when they differ from the defaults. All of these but the title, area, `runs_in` and `suggestions_mode` are for `workspace_id` only.
    - In several workspaces, each other one starts with the schedule, agent and From name you passed to `create_job`, and only this person as recipient. Give them the same people with `copy_workspace_settings` (`people`), which lists anyone left out because they can't open a workspace. Set what differs with `update_job_setup` and that `workspace_id`. An agent, schedule or From name you set after `create_job`, or on a library job, reaches only the `workspace_id` you pass, so copy it to the others too (`schedule`, `agent`, or `notifications` for the From name).
    - `write_file` for `INSTRUCTIONS.md`, the instructions, plus any files it reads along the way. If the instructions live in a repo, `link_repo` the job to that skill's folder or file instead, never the whole repo. On a job that already has files, such as a library job, the repo's files take their place.
    - `create_knowledge_item` or `attach_knowledge_item` for knowledge. For material in a repo, create the item, then `link_repo` it with its `item_id`.
    - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the header, Needs you, sections and blocks.
    - `set_email_template` for the subject and preheader, which every workspace shares, with `subject_instructions` or `preheader_instructions` for any `{{ai_writes}}` part.
    - `update_job_setup` for anything you set later.
-   - End with the job's link: "Review it in Agent Reports and press Publish job." Don't publish or run it, even when asked; publishing is theirs to do in the app.
+   - End with the job's link: "Review it in Agent Reports and turn it on." Don't activate or run it, even when asked; the first activation is theirs to do in the app.
 5. **Saved locally:** follow `local.md`.
 
 ## Files in Agent Reports or GitHub
 
 A job's instructions, or a knowledge item, are kept in Agent Reports or in a linked GitHub folder, never both. `list_files` shows which as `source`.
 - **Linked to GitHub.** `write_file` is refused; the change belongs in the repo.
-- **Move them to GitHub** with `save_files_to_repo`. Suggest a folder, such as `.agents/skills/kpi-pulse`, and get a yes to the full path first, because files there with the same names are overwritten. It works on a draft too. Runs then read the repo, or once the pull request is merged if it opens one.
-- **Stop using GitHub** with `link_repo` and `unlink: true`, only when the person asks. The linked files are copied into Agent Reports, where runs read them, and the repo doesn't change.
+- **Move them to GitHub** with `save_files_to_repo`. Suggest a folder, such as `.agents/skills/kpi-pulse`, and get a yes to the full path first, because files there with the same names are overwritten. It works on an inactive job too. Runs then read the repo, or once the pull request is merged if it opens one.
+- **Unlink GitHub** with `link_repo` and `unlink: true`, only when the person asks. The linked files are copied into Agent Reports, where runs read them, and the repo doesn't change.
 
-## Changing a job that's live
+## Changing an active job
 
-What you save with `write_file`, `update_template` or `set_email_template` is what the next run uses. Nobody approves it first, so show the person the change and get a yes. A run already going keeps what it started with. Every save is in the job's History, where they can restore an earlier one.
+What you save with `write_file`, `update_template` or `set_email_template` is what the next run uses. Nobody reviews it first, so show the person the change and get a yes. A run already going keeps what it started with. Every save is in the job's History, where they can restore an earlier one.
 
 ## Writing the instructions
 

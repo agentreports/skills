@@ -2,7 +2,7 @@
 
 Agent skills for [Agent Reports](https://agentreports.io), where your agents report.
 
-- [`job-builder/`](job-builder/SKILL.md): interviews you about a task you repeat, then builds it as a job in Agent Reports as a draft. It also brings skills or prompts you already use into Agent Reports as jobs.
+- [`job-builder/`](job-builder/SKILL.md): interviews you about a task you repeat, then builds it as a job in Agent Reports, ready to activate. It also brings skills or prompts you already use into Agent Reports as jobs.
 
 ## Build a job: connect Agent Reports
 
