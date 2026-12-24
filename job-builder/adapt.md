@@ -55,7 +55,7 @@ Also run `rubric.md` against the instructions: one clear outcome, named sources,
 
 ## What the person sees
 
-Your changes are on the job's Suggestions tab, under Fit for Agent Reports. They're optional: the person can accept, skip or leave each one, and the job can be activated with some still waiting. The Jobs page shows what's left of the import, with a button that goes from one job's suggestions to the next, then to activating. A skipped change is never suggested again, in runs or checks: during a run or check, read `turned_down` in `get_job` first; otherwise `list_suggestions` with status `skipped`.
+Your changes are on the job's Suggestions tab, under Compatibility. They're optional: the person can accept, skip or leave each one, and the job can be activated with some still waiting. The import's own page takes them through every job's suggestions, one job at a time or all at once, then to activating. A skipped change is never suggested again, in runs or checks: during a run or check, read `turned_down` in `get_job` first; otherwise `list_suggestions` with status `skipped`.
 
 For skills kept in GitHub, what they accept across the whole import goes into one pull request per repo, opened when they finish the last job. They can activate the jobs before it's merged; runs use the current instructions until then, and merging changes the skill everywhere else they use it. Unlink GitHub on the Suggestions tab copies the skill into Agent Reports instead, which leaves the repo alone.
 

@@ -6,7 +6,7 @@ Keep it fast: they already wrote the process once. Infer everything you can from
 
 ## 1 · Start the import
 
-If the prompt they pasted gives an `import_id`, use it and the review link it ends with. Otherwise call `start_import`, which returns both (`import_id` and `url`, the Jobs page with this import's jobs). An import belongs to the account, so don't ask for a workspace here. If they belong to several accounts, pass the `account_id` they mean. Keep the `import_id` for every `create_job` below, and the link for the end.
+If the prompt they pasted gives an `import_id`, use it and the review link it ends with. Otherwise call `start_import`, which returns both (`import_id` and `url`, the import's page, where they review your suggestions and activate the jobs). An import belongs to the account, so don't ask for a workspace here. If they belong to several accounts, pass the `account_id` they mean. Keep the `import_id` for every `create_job` below, and the link for the end.
 
 ## 2 · Find their skills
 
