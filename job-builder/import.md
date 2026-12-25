@@ -73,6 +73,8 @@ Create the picks one after another, each with `create_job` and the same `import_
 
 Go through `adapt.md` for each job: its change types, known groups, catch-all and the rubric. File every clash with `suggest_import_change` on that job, one clash per change, each with a type, a reason, `still_says` and the file's edits. The person can accept or skip each one, before or after activating the job.
 
+After the last job, call `write_overview` once with the `import_id`, covering every suggestion you filed. See adapt.md › The overview.
+
 ## 8 · Hand back
 
 End with a short summary: each job's name, its schedule, what you chose where the skill didn't say, and how many suggestions you made for it, then any skill you couldn't import and why. For skills kept in GitHub, say that what they accept goes into one pull request per repo. Then the import's link: "Go through the suggestions there, then activate the jobs you're happy with." Don't activate or run them, even when asked; the first activation is theirs to do in the app.
