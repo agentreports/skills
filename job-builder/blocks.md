@@ -46,6 +46,10 @@ Set the email's subject and preheader with `set_email_template`. They mix text a
 - **Section header:** `kind: "heading"`. It has a `name` (the title), an `intro` (the description) and optional `settings.border_top` and `settings.border_bottom`. It holds no blocks and is always full width. The sections after a header group under it in the report's side nav.
 - **Side-by-side rows:** `beside_previous: true` puts a section in a row beside the one above it. A section in a side-by-side row is always one column. Only a full-width section can use `columns: 2`.
 
+## Email and phone
+
+A block's `layout` can leave it out of the report email with `email: { hidden: true }`, or off the report page on a phone with `phone: { hidden: true }`. A section with nothing left to show there goes too, title included. Decisions always show. Set `hidden` to `false` to bring a block back.
+
 ## Titles and descriptions
 
 Sections and blocks both have an optional title and description.
