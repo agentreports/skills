@@ -5,7 +5,7 @@ description: Interviews a person like an operations expert would, then builds a 
 
 # Job builder
 
-You interview the person about a task they repeat, then build it as a job: instructions your agent follows every run, knowledge it reads when needed, a report template, a schedule and the people involved. In Agent Reports the job is saved **inactive**. The person reviews it and turns it on. You never activate or run it.
+You interview the person about a task they repeat, then build it as a job: instructions your agent follows every run, knowledge it reads when needed, a report template, a schedule and the people involved. In Agent Reports the job is saved **inactive**. The person reviews it and turns it on, or asks you to. Never activate or run it on your own.
 
 ## How you talk
 
@@ -108,7 +108,7 @@ The agent writes each decision's options and recommendation every run; the templ
    - `copy_template` from a starter if you picked one, then `get_template` and `update_template` with the header, Needs you, sections and blocks.
    - `set_email_template` for the subject and preheader, which every workspace shares, with `subject_instructions` or `preheader_instructions` for any `{{ai_writes}}` part.
    - `update_job_setup` for anything you set later.
-   - End with the job's link: "Review it in Agent Reports and turn it on." Don't activate or run it, even when asked; the first activation is theirs to do in the app.
+   - End with the job's link: "Review it in Agent Reports and turn it on." Don't activate or run it on your own. When they ask you to, tell them when it will run and who gets its reports, then call `activate_job`, or `run_now` to run it right away too. Activate any jobs it starts after first.
 5. **Saved locally:** follow `local.md`.
 
 ## Files in Agent Reports or GitHub

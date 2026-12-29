@@ -32,4 +32,4 @@ When the person connects Agent Reports and asks you to push it:
 5. `list_knowledge`; reuse matching items with `attach_knowledge_item`, and add the rest from `knowledge/` with `create_knowledge_item`.
 6. `update_template` with `report-template.json`. Then `set_email_template` for its email lines.
 7. `list_people` to match the emails in `job.json`, then `update_job_setup` for `recipient_ids`, `decider_id` and `suggestion_watcher_ids`. If someone isn't in the workspace, say who and leave them out.
-8. Give them the job's link: "Review it in Agent Reports and turn it on." The job stays inactive until then. Don't activate or run it, even when asked.
+8. Give them the job's link: "Review it in Agent Reports and turn it on." The job stays inactive until then. Don't activate or run it on your own. When they ask you to, tell them when it will run and who gets its reports, then call `activate_job`.

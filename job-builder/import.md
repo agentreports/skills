@@ -1,6 +1,6 @@
 # Bringing in skills they already have
 
-Use this when the person wants to turn agent skills or prompts they already use into jobs, instead of building one new job. You find their skills, they pick which to bring in, and you create one inactive job per pick in a single import. They go through your suggestions and activate the jobs from the Jobs page, which shows what's left of the import. You never activate or run them.
+Use this when the person wants to turn agent skills or prompts they already use into jobs, instead of building one new job. You find their skills, they pick which to bring in, and you create one inactive job per pick in a single import. They go through your suggestions and activate the jobs from the Jobs page, which shows what's left of the import. Never activate or run them on your own.
 
 Keep it fast: they already wrote the process once. Infer everything you can from each skill, and ask only what you can't work out.
 
@@ -77,4 +77,4 @@ After the last job, call `write_overview` once with the `import_id`, covering ev
 
 ## 8 · Hand back
 
-End with a short summary: each job's name, its schedule, what you chose where the skill didn't say, and how many suggestions you made for it, then any skill you couldn't import and why. For skills kept in GitHub, say that what they accept goes into one pull request per repo. Then the import's link: "Go through the suggestions there, then activate the jobs you're happy with." Don't activate or run them, even when asked; the first activation is theirs to do in the app.
+End with a short summary: each job's name, its schedule, what you chose where the skill didn't say, and how many suggestions you made for it, then any skill you couldn't import and why. For skills kept in GitHub, say that what they accept goes into one pull request per repo. Then the import's link: "Go through the suggestions there, then activate the jobs you're happy with." Don't activate or run them on your own. When they ask you to, tell them when each will run and who gets its reports, then call `activate_job` for each one, starting with any that others start after.
