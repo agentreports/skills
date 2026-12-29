@@ -36,9 +36,9 @@ Ask what one row of the list is. If people open it, use `links_and_files`. If it
 | Numbers against last time or a goal | `kpi_numbers` | One entry per metric in `settings.values`, each with a source and which direction is good (see KPI numbers). |
 | A trend over time | `chart` | Use when the shape matters more than the number. |
 | Rows with several facts to compare, such as leads with a source, a value and an owner | `table` | Keep columns few; wide tables are hard on phones and in email. |
-| Progress toward one or more goals | `progress_meter` | One row per goal: `label`, `value`, `goal` and an optional `note`. Use it only where there's a goal to count toward. |
+| Progress toward one or more goals | `progress_meter` | One row per goal: `label`, `value`, `goal` and a `note`. Use it only where there's a goal to count toward. See Lists of links and goals. |
 | Things done or to do | `checklist_item` | Marks show done or not. Set it to repeat for one item per thing. |
-| Things to open | `links_and_files` | Pages, drafts, files, previews, pull requests. One item per link: `kind`, `label`, `url` and an optional `note`. The kinds `preview`, `live`, `pr` and `file` have their own icons. |
+| Things to open | `links_and_files` | Pages, drafts, files, previews, pull requests. One item per link: `kind`, `label`, `url`, `title` and `note`. The kinds `preview`, `live`, `pr` and `file` have their own icons. See Lists of links and goals. |
 | A call only the person can make | `decision` | The agent writes the options and its recommendation every run. The block sets what happens if nobody answers. |
 | Context that never changes | `static_text` | Written once in the template; the agent doesn't fill it. |
 | Anything else in prose | `notes` | Short paragraphs. |
@@ -89,6 +89,16 @@ A `kpi_numbers` block lists its metrics in `settings.values`, one entry per metr
 
 `settings.columns` sets how many metrics sit across: 1, 2 or 3. By default it's as many as the block has, up to 3.
 
+## Lists of links and goals
+
+`links_and_files` and `progress_meter` blocks share two settings:
+- `item_layout`: `above` (the default) shows each item's title and note over its link or bar. `beside` puts the note next to it, for short lists where a few words are enough. A link's `title` shows only with `above`.
+- `item_comments`: people can comment on one link or one goal. On by default; set `false` to turn it off.
+
+With `above`, have the block's instructions ask for a note on every item: one or two sentences on what it is and what the reader should look at. Notes take Markdown.
+
+A comment on one item reaches the agent with its `list_item`, the item's place in the list from 1. The agent answers with `post_message`, passing the same `block` and `list_item`.
+
 ## Details
 
 A block can carry Details: more under it that readers open, such as the rows behind a number or the steps the agent took. Set `settings.details: true` and say what goes there in `settings.details_instructions`. Decision and `static_text` blocks don't take Details.
@@ -106,7 +116,7 @@ The agent writes each decision's options and recommendation every run. A templat
 
 Every decision is numbered in reading order, so people can answer by number by email. There's no setting for this.
 
-When a decision is about something to look at, such as a page or a draft, have the block's instructions say to send it in the decision's `links`, each with a `kind`, `label` and `url`. Readers see them as link buttons when they open the decision.
+When a decision is about something to look at, such as a page or a draft, have the block's instructions say to send it in the decision's `links`, each with a `kind`, `label` and `url`. Readers see them as link buttons, without opening the decision.
 
 A `decision` block's settings:
 - `repeats: true` lets the agent file as many decisions as it needs. Use it for a "Needs you" block, so each decision gets its own card.
