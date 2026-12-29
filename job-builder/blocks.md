@@ -26,15 +26,19 @@ Set the email's subject and preheader with `set_email_template`. They mix text a
 
 ## Pick a block
 
+Before you lay out a report, read the published list of block types: https://agentreports.io/docs/build-a-report-template.md. Go through all of them for each part of the report, and pick the one whose shape fits what that part holds. The table below says when each fits.
+
+Ask what one row of the list is. If people open it, use `links_and_files`. If it's a count toward a goal, use `progress_meter`. If it's done or not done, use `checklist_item`. Use a `table` when each row has several facts to compare.
+
 | What the person wants | Block type | Notes |
 | --- | --- | --- |
 | A one-line verdict | `summary` | Put it first. One or two sentences. |
 | Numbers against last time or a goal | `kpi_numbers` | One entry per metric in `settings.values`, each with a source and which direction is good (see KPI numbers). |
 | A trend over time | `chart` | Use when the shape matters more than the number. |
-| Rows of things, such as leads or pages | `table` | Keep columns few; wide tables are hard on phones and in email. |
-| Progress toward a goal | `progress_meter` | A goal and how far along it is. Use it only for a goal. |
+| Rows with several facts to compare, such as leads with a source, a value and an owner | `table` | Keep columns few; wide tables are hard on phones and in email. |
+| Progress toward one or more goals | `progress_meter` | One row per goal: `label`, `value`, `goal` and an optional `note`. Use it only where there's a goal to count toward. |
 | Things done or to do | `checklist_item` | Marks show done or not. Set it to repeat for one item per thing. |
-| What it made, with links | `links_and_files` | Drafts, files, pull requests. |
+| Things to open | `links_and_files` | Pages, drafts, files, previews, pull requests. One item per link: `kind`, `label`, `url` and an optional `note`. The kinds `preview`, `live`, `pr` and `file` have their own icons. |
 | A call only the person can make | `decision` | The agent writes the options and its recommendation every run. The block sets what happens if nobody answers. |
 | Context that never changes | `static_text` | Written once in the template; the agent doesn't fill it. |
 | Anything else in prose | `notes` | Short paragraphs. |
@@ -101,6 +105,8 @@ In the email, `layout.email.details` is `link` (the default: a link to the repor
 The agent writes each decision's options and recommendation every run. A template never fixes them; there is no options setting. The agent also picks each decision's type when it files.
 
 Every decision is numbered in reading order, so people can answer by number by email. There's no setting for this.
+
+When a decision is about something to look at, such as a page or a draft, have the block's instructions say to send it in the decision's `links`, each with a `kind`, `label` and `url`. Readers see them as link buttons when they open the decision.
 
 A `decision` block's settings:
 - `repeats: true` lets the agent file as many decisions as it needs. Use it for a "Needs you" block, so each decision gets its own card.

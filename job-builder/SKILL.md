@@ -73,7 +73,7 @@ The agent writes each decision's options and recommendation every run; the templ
 - Ask: "When this report lands, what do you want to see first?" Order the sections that way.
 - Set the opening: whether the report title is fixed or written by the agent, what the Overview says, and where Needs you and the status show (see `blocks.md` › The report's opening).
 - Set the email's subject and preheader, with an `{{ai_writes}}` part where a fixed line won't do (see `blocks.md` › The report email).
-- Map each part to a block with `blocks.md`.
+- Pick a block for each part. Review every block type in the published docs first, then choose the one that fits the content (see `blocks.md` › Pick a block).
 - Decide which titles and descriptions the agent writes each run, such as a section titled from that week's data ("Revenue up 4%"). Keep stable labels, such as "Needs you", fixed. Give each part the agent writes instructions.
 - For a list of decisions or checks, use one repeating `decision` or `checklist_item` block. Other block types don't repeat.
 - Keep it short: a summary first, then at most four or five sections.
