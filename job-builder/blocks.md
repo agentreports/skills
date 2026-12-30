@@ -32,7 +32,6 @@ Ask what one row of the list is. If people open it, use `links_and_files`. If it
 
 | What the person wants | Block type | Notes |
 | --- | --- | --- |
-| A one-line verdict | `summary` | Put it first. One or two sentences. |
 | Numbers against last time or a goal | `kpi_numbers` | One entry per metric in `settings.values`, each with a source and which direction is good (see KPI numbers). |
 | A trend over time | `chart` | Use when the shape matters more than the number. |
 | Rows with several facts to compare, such as leads with a source, a value and an owner | `table` | Keep columns few; wide tables are hard on phones and in email. |
@@ -40,8 +39,7 @@ Ask what one row of the list is. If people open it, use `links_and_files`. If it
 | Things done or to do | `checklist_item` | Marks show done or not. Set it to repeat for one item per thing. |
 | Things to open | `links_and_files` | Pages, drafts, files, previews, pull requests. One item per link: `kind`, `label`, `url`, `title` and `note`. The kinds `preview`, `live`, `pr` and `file` have their own icons. See Lists of links and goals. |
 | A call only the person can make | `decision` | The agent writes the options and its recommendation every run. The block sets what happens if nobody answers. |
-| Context that never changes | `static_text` | Written once in the template; the agent doesn't fill it. |
-| Anything else in prose | `notes` | Short paragraphs. |
+| Prose: a one-line verdict, what moved and why, or context that never changes | `text` | The agent writes it each run, or it's static text you write once. Put a verdict first, in one or two sentences. Keep the rest to short paragraphs. See Text. |
 
 ## Sections
 
@@ -87,6 +85,13 @@ A section, section header or block can have its title, its description or both w
 - Give every part the agent writes `instructions`: what to base it on and how long it is.
 - Each run, `get_job` lists these parts as `you_write`, and the agent sends them in `submit_report`'s `titles`, keyed by block key or section key (`section_<position>`), such as `{"section_2": {"title": "…", "description": "…"}}`.
 
+## Text
+
+The agent writes a `text` block each run, following its `instructions`, unless it's static text. Its settings, all optional:
+- `static: true` makes it static text: the block shows the Markdown in `text`, the same every run. The agent doesn't fill it, so it needs no `instructions`, and the agent leaves it out of `submit_report`. Anything sent for it is ignored.
+- `container`: `white` or `gray` puts the text in a box of that color. Leave it out for none.
+- `collapsible: true` lets readers open and close the text. It starts open; `collapsed: true` starts it closed. `toggle_text` is the label they click, "Details…" by default. The email shows the text in full.
+
 ## KPI numbers
 
 A `kpi_numbers` block lists its metrics in `settings.values`, one entry per metric, in order. Each entry has:
@@ -111,7 +116,7 @@ A comment on one item reaches the agent with its `list_item`, the item's place i
 
 ## Details
 
-A block can carry Details: more under it that readers open, such as the rows behind a number or the steps the agent took. Set `settings.details: true` and say what goes there in `settings.details_instructions`. Decision and `static_text` blocks don't take Details.
+A block can carry Details: more under it that readers open, such as the rows behind a number or the steps the agent took. Set `settings.details: true` and say what goes there in `settings.details_instructions`. Decision blocks and static text don't take Details.
 
 In the email, `layout.email.details` is `link` (the default: a link to the report) or `full` (the Details in the email itself).
 

@@ -12,5 +12,5 @@ Looks at something and says how it's going: weekly KPIs, uptime, ad spend.
 ## Report sections that usually fit
 1. **Summary:** the one-line verdict.
 2. **Numbers:** `kpi_numbers`, one entry per metric with its source, good direction and comparison; a `chart` beside it when the trend matters.
-3. **What moved and why:** `notes`.
+3. **What moved and why:** `text`.
 4. **Needs you:** a repeating `decision` block for anything that needs a call.

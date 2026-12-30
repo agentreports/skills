@@ -13,6 +13,6 @@ Produces something for the person to review or publish: blog drafts, social post
 1. **Summary:** what it made this run.
 2. **Drafts:** `links_and_files`, one per piece.
 3. **Needs you:** a repeating `decision` block, one decision per piece waiting for a yes. Never let a publish go ahead on its own.
-4. **Ideas for next time:** `notes`, optional.
+4. **Ideas for next time:** `text`, optional.
 
 Voice and style guides belong in knowledge, not the instructions.
