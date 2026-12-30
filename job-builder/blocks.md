@@ -50,6 +50,16 @@ Ask what one row of the list is. If people open it, use `links_and_files`. If it
 - **Section header:** `kind: "heading"`. It has a `name` (the title), an `intro` (the description) and optional `settings.border_top` and `settings.border_bottom`. It holds no blocks and is always full width. The sections after a header group under it in the report's side nav.
 - **Side-by-side rows:** `beside_previous: true` puts a section in a row beside the one above it. A section in a side-by-side row is always one column. Only a full-width section can use `columns: 2`.
 
+## Comments on the template
+
+People leave comments on a section or block in the report builder, often to say what they want changed. `get_template` returns them as `comments`, each with its `id`, `text`, writer (`by`), `at`, `via_agent`, which is true when an agent wrote it, and `resolved`, which says who settled it and when. They never show in a report or its email, and the agent that runs the job never gets them. They aren't the comments readers leave on a report.
+
+- **Read every open comment before you change a template.** Skip the ones with `resolved` set. When the person asks you to "do the comments", go through them all, and ask about any that isn't clear.
+- **Resolve a comment once you've done what it asks,** with `resolve_template_comments` and its id in `comment_ids`. Use `all: true` only when every one is done; `block` or `section` narrows it. `resolved: false` reopens. Leave a comment open when it still holds, such as "Leave churn out of this block."
+- **Leave a comment** with `save_template_comment` and a `block` or `section` key when you need an answer from the person about that part, or did something they should know about. Keep it to a sentence or two.
+- `update_template` keeps the comments you leave out of a section or block. Send `comments` only to replace its whole list, resolved ones too.
+- What a run should do goes in the block's instructions, not in a comment.
+
 ## Email and phone
 
 A block's `layout` can leave it out of the report email with `email: { hidden: true }`, or off the report page on a phone with `phone: { hidden: true }`. A section with nothing left to show there goes too, title included. Decisions always show. Set `hidden` to `false` to bring a block back.

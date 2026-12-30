@@ -121,6 +121,8 @@ A job's instructions, or a knowledge item, are kept in Agent Reports or in a lin
 
 ## Changing an active job
 
+Before you change a report template, read the open comments people left on its sections and blocks (see Comments on the template in `blocks.md`).
+
 What you save with `write_file`, `update_template` or `set_email_template` is what the next run uses. Nobody reviews it first, so show the person the change and get a yes. A run already going keeps what it started with. Every save is in the job's History, where they can restore an earlier one.
 
 ## Writing the instructions
