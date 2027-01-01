@@ -62,6 +62,8 @@ People leave comments on a section or block in the report builder, often to say 
 
 A block's `layout` can leave it out of the report email with `email: { hidden: true }`, or off the report page on a phone with `phone: { hidden: true }`. A section with nothing left to show there goes too, title included. Decisions always show. Set `hidden` to `false` to bring a block back.
 
+A table can show as a list instead, one card per row, titled by its first column, with the other filled columns as labeled values. Set `phone: { table_fit: "list" }` for the report page on a phone, `email: { table_fit: "list" }` for the report email, or both. Use it for tables with more columns than fit, and put what names the row in the first column. Without it, a phone scrolls the table sideways and the email shows only its first four columns.
+
 ## Titles and descriptions
 
 Sections and blocks both have an optional title and description.
