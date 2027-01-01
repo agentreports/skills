@@ -34,7 +34,7 @@ Ask what one row of the list is. If people open it, use `links_and_files`. If it
 | --- | --- | --- |
 | Numbers against last time or a goal | `kpi_numbers` | One entry per metric in `settings.values`, each with a source and which direction is good (see KPI numbers). |
 | A trend over time | `chart` | Use when the shape matters more than the number. |
-| Rows with several facts to compare, such as leads with a source, a value and an owner | `table` | Keep columns few; wide tables are hard on phones and in email. |
+| Rows with several facts to compare, such as leads with a source, a value and an owner | `table` | Keep columns few: a phone shows each row as a card, and email shows the first four columns. See Email and phone. |
 | Progress toward one or more goals | `progress_meter` | One row per goal: `label`, `value`, `goal` and a `note`. Use it only where there's a goal to count toward. See Lists of links and goals. |
 | Things done or to do | `checklist_item` | Marks show done or not. Set it to repeat for one item per thing. |
 | Things to open | `links_and_files` | Pages, drafts, files, previews, pull requests. One item per link: `kind`, `label`, `url`, `title` and `note`. The kinds `preview`, `live`, `pr` and `file` have their own icons. See Lists of links and goals. |
@@ -62,7 +62,10 @@ People leave comments on a section or block in the report builder, often to say 
 
 A block's `layout` can leave it out of the report email with `email: { hidden: true }`, or off the report page on a phone with `phone: { hidden: true }`. A section with nothing left to show there goes too, title included. Decisions always show. Set `hidden` to `false` to bring a block back.
 
-A table can show as a list instead, one card per row, titled by its first column, with the other filled columns as labeled values. Set `phone: { table_fit: "list" }` for the report page on a phone, `email: { table_fit: "list" }` for the report email, or both. Use it for tables with more columns than fit, and put what names the row in the first column. Without it, a phone scrolls the table sideways and the email shows only its first four columns.
+A table fits phones and email on its own. On a phone it shows as a list: one card per row, titled by its first column, with the other filled columns as labeled values. In the report email it shows its first four columns, with a link to the full table when there are more. Put what names the row in the first column and the facts that matter most in the next three. To change either, set `table_fit` in `layout.phone` or `layout.email`:
+- `list`: one card per row, with every filled column. The default on a phone.
+- `columns`: only the columns named in `table_columns`, such as `email: { table_fit: "columns", table_columns: ["Page", "Visits", "Next step"] }`, with a way to open the full table. Names must match the table's column headings exactly. Without `table_columns`, the first four show. The default in email.
+- `scroll`: the whole table, scrolled sideways. Phone only.
 
 ## Titles and descriptions
 
