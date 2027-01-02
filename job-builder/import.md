@@ -42,8 +42,8 @@ Base each suggestion on what the skill says: a product or client it names, else 
 Call `get_billing` before you create anything. Inactive jobs never count toward the plan. A job counts once it's active, so compare the picks with the room left (`limits.jobs` minus `usage.jobs`; an `unlimited` account has no cap). When the picks don't all fit, tell them how many fit and offer:
 
 - **Bring in only what fits** now, and the rest later.
-- **Upgrade.** An Owner upgrades at the `billing_url` from `get_billing`. An Editor can't change the plan; offer to ask the Owner with `ask_owner_to_upgrade` (`limit: "jobs"`), and call it only after they say yes.
-- **A custom job:** the Agent Reports team builds the jobs with them. Call `get_custom_job_link` with a `description` that lists the picked skills and what each is for, and the `size` that covers them, and share the link. Only the Owner can buy one.
+- **Upgrade.** An Owner upgrades in the app, at the `billing_url` from `get_billing`. An Editor can't change the plan; offer to ask the Owner with `ask_owner_to_upgrade` (`limit: "jobs"`), and call it only after they say yes. To talk about plans for running more jobs or bringing their team, they can contact the Agent Reports team: https://agentreports.io/contact
+- **A custom job:** the Agent Reports team builds the jobs with them (https://agentreports.io/custom-jobs). They contact the team about pricing and next steps: https://agentreports.io/contact. Offer to write a short description that lists the picked skills and what each is for, for them to paste into the message.
 
 You can still create jobs beyond the room left. They stay inactive until there's room to activate them.
 
@@ -63,7 +63,7 @@ For each pick, read the whole skill first, then work out:
 
 When the skill states or clearly implies an answer, use it. When it implies one only loosely, pick what fits best. When it gives no hint at all, ask one short question, such as "How often should the SEO audit run?"
 
-When a skill is messy, very large, or needs tools you can't reach, or they say they have no time, offer a custom job for it with `get_custom_job_link` instead of guessing.
+When a skill is messy, very large, or needs tools you can't reach, or they say they have no time, offer a custom job for it, as in step 4, instead of guessing.
 
 ## 6 · Create the jobs
 
